@@ -40,7 +40,23 @@ export const PRICES: Record<Tier, Partial<Record<Months, number>>> = {
   couple: { 1: 8000, 3: 21000, 6: 39900 },
 };
 
-export const monthsOf = (tier: Tier) => (Object.keys(PRICES[tier]).map(Number) as Months[]).sort((a, b) => a - b);
+/** Tutor only: the video tutor's time on its own, without a course plan, bought inside the app (Eric, 2026-12-08).
+ *  Mirrors the app's tutor packs (repo exitohire-ai, apps/web/src/lib/polyngual/tutor-packs.ts): change both together.
+ *  Euro cents. */
+export const TUTOR_ONLY = {
+  /** Every month: 10 minutes every weekday, 220 minutes in all. */
+  weekdays: { cents: 12900, minutesPerMonth: 220 },
+  /** Every month: 10 hours, 600 minutes. */
+  tenHours: { cents: 32900, minutesPerMonth: 600 },
+  /** One-off packs of minutes. */
+  packs: [
+    { minutes: 10, cents: 699 },
+    { minutes: 20, cents: 1199 },
+    { minutes: 30, cents: 1699 },
+  ],
+} as const;
+
+export const monthsOf =(tier: Tier) => (Object.keys(PRICES[tier]).map(Number) as Months[]).sort((a, b) => a - b);
 export const perMonthCents = (tier: Tier, months: Months) => Math.round((PRICES[tier][months] ?? 0) / months);
 /** The saving against the monthly price over as many months, in whole percent, rounded down so it is never
  *  overstated (€210 instead of 3 × €80 is 12.5%, shown as 12%). */
