@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { SpanishPageContent } from '@/content/spanish/types';
 import { CONTACT_EMAIL, SOCIAL_LINKS, SPANISH_YOUTUBE } from '@/lib/site';
-import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_ONLY, type Tier } from '@/lib/spanish';
+import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PLAN, type Tier } from '@/lib/spanish';
 import { RevealObserver } from '@/components/RevealObserver';
 import { spanishDisplay, spanishText } from '@/lib/spanish-fonts';
 import { SpanishCta } from './SpanishCta';
@@ -11,13 +11,16 @@ import '@/app/spanish.css';
 // Polyngual Spanish's landing page (polyngual.app/spanish and /spanish/<lang>), for Northern Europeans who live on
 // the Costa del Sol (Eric, 2026-11-15). A premium, minimal design (Eric, 2026-11-17, after Emil Kowalski's
 // design-engineering notes): paper and ink, hairlines instead of boxes, one dark object (the news card) and one dark
-// plan (Tutor Intensive), the Spanish flag as the accent, one entrance for the hero and one per section, and a news
+// plan (Essential, the recommended one), the Spanish flag as the accent, one entrance for the hero and one per section, and a news
 // card that shows how the highlights work (spanish.css has the motion). Server-rendered; the only client code is the
 // tracked CTA and the reveals.
 // 2026-12-08 (Eric): the news and the tutor lead the page, right after the hero, each with an example of what the
-// learner sees in the app; the plans add Tutor only, the video tutor without the course.
+// learner sees in the app. The plans are the app's three (Eric, 2026-12-08: no €100 Tutor Intensive): the €9.99 Tutor
+// plan, the voice tutor on its own, beside Essential and Couples.
 
-const TIERS: Tier[] = ['essential', 'intensive', 'couple'];
+/** Tutor, then Essential (recommended) in the middle, then Couples. */
+const TIERS: Tier[] = ['tutor', 'essential', 'couple'];
+const FEATURED: Tier = 'essential';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -187,7 +190,6 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
   const { lang } = t;
   const href = (placement: string) => spanishSignupHref(lang, placement);
   const markTitles = { learning: t.news.learningLabel, review: t.news.reviewLabel, tapped: t.news.tapLabel };
-  const solo = t.pricing.tutorOnly;
 
   return (
     <div className={`s-page ${spanishDisplay.variable} ${spanishText.variable}`}>
@@ -314,7 +316,7 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                 <p className="s-lede">{t.tutor.body}</p>
               </div>
               <List items={t.tutor.points} label={t.tutor.title} numbered={false} />
-              <a href="#tutor-only" className="s-textlink">
+              <a href="#plan-tutor" className="s-textlink">
                 {t.tutor.onlyLink}
                 <Arrow />
               </a>
@@ -410,18 +412,22 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
           <ul className="s-plans" data-reveal>
             {TIERS.map((tier) => {
               const text = t.pricing.tiers[tier];
-              const intensive = tier === 'intensive';
+              const featured = tier === FEATURED;
               const longer = monthsOf(tier).filter((months) => months > 1);
               return (
-                <li key={tier} className={`s-plan${intensive ? ' s-plan-featured' : ''}`} data-tier={tier}>
+                <li key={tier} id={`plan-${tier}`} className={`s-plan${featured ? ' s-plan-featured' : ''}`} data-tier={tier}>
                   <div className="s-plan-top">
                     <h3>{text.name}</h3>
-                    {intensive ? <p className="s-plan-badge">{t.pricing.recommended}</p> : null}
+                    {featured ? <p className="s-plan-badge">{t.pricing.recommended}</p> : null}
                   </div>
                   <p className="s-plan-tagline">{text.tagline}</p>
                   <p className="s-plan-price">
                     <strong>{euro(PRICES[tier][1] ?? 0, lang)}</strong> <span>{t.pricing.perMonth}</span>
                   </p>
+                  {/* The Tutor plan is monthly only: its allowance takes the place of the longer lengths. */}
+                  {tier === 'tutor' ? (
+                    <p className="s-plan-allowance">{t.pricing.tutorAllowance(TUTOR_PLAN.conversations, TUTOR_PLAN.minutes)}</p>
+                  ) : (
                   <ul className="s-plan-longer">
                     {longer.map((months) => (
                       <li key={months}>
@@ -434,6 +440,7 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                       </li>
                     ))}
                   </ul>
+                  )}
                   <ul className="s-plan-perks">
                     {text.perks.map((perk) => (
                       <li key={perk}>
@@ -447,64 +454,19 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                     label={t.pricing.cta}
                     lang={lang}
                     placement={`plan-${tier}`}
-                    className={`btn s-btn s-plan-cta${intensive ? ' s-btn-light' : ''}`}
+                    className={`btn s-btn s-plan-cta${featured ? ' s-btn-light' : ''}`}
                   />
                 </li>
               );
             })}
           </ul>
 
-          {/* Tutor only: the video tutor without the course, a wide plan under the three. */}
-          <div className="s-plan s-solo" id="tutor-only" data-tier="tutor-only" data-reveal>
-            <div className="s-solo-main">
-              <div className="s-plan-top">
-                <h3>{solo.name}</h3>
-                <p className="s-solo-badge">{solo.badge}</p>
-              </div>
-              <p className="s-plan-tagline">{solo.tagline}</p>
-              <ul className="s-plan-perks">
-                {solo.perks.map((perk) => (
-                  <li key={perk}>
-                    <Check />
-                    <span>{perk}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="s-solo-side">
-              <p className="s-plan-price">
-                <strong>{euro(TUTOR_ONLY.weekdays.cents, lang)}</strong> <span>{t.pricing.perMonth}</span>
-              </p>
-              <p className="s-solo-lead">{solo.lead}</p>
-              <ul className="s-plan-longer">
-                <li>
-                  <span className="s-plan-length">{solo.tenHours}</span>
-                  <span className="s-plan-monthly">
-                    {euro(TUTOR_ONLY.tenHours.cents, lang)} <small>{t.pricing.perMonth}</small>
-                  </span>
-                  <small className="s-billed">{solo.tenHoursNote}</small>
-                </li>
-                <li>
-                  <span className="s-plan-length">{solo.payg}</span>
-                  <span className="s-solo-packs">
-                    {TUTOR_ONLY.packs.map((pack) => (
-                      <span key={pack.minutes}>
-                        {solo.minutes(pack.minutes)} <strong>{euro(pack.cents, lang)}</strong>
-                      </span>
-                    ))}
-                  </span>
-                </li>
-              </ul>
-              <SpanishCta href={href('plan-tutor-only')} label={solo.cta} lang={lang} placement="plan-tutor-only" className="btn s-btn s-plan-cta" />
-              <p className="s-solo-note">{solo.note}</p>
-            </div>
-          </div>
-
           <div className="s-guarantee" data-reveal>
             <Shield />
             <div>
               <h3>{t.guarantee.title}</h3>
               <p>{t.guarantee.body}</p>
+              <p className="s-guarantee-plans">{t.guarantee.plans}</p>
             </div>
           </div>
           <p className="s-fine">

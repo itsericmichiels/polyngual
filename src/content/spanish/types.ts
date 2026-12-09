@@ -54,7 +54,7 @@ export type SpanishPageContent = {
       /** The strip of words the tutor brought back from earlier conversations. */
       memory: string;
     };
-    /** The link down to the Tutor only plan. */
+    /** The link down to the Tutor plan. */
     onlyLink: string;
   };
   steps: { title: string; items: { title: string; body: string }[] };
@@ -69,27 +69,15 @@ export type SpanishPageContent = {
     billed: (total: string, months: Months) => string;
     save: (percent: number) => string;
     tiers: Record<Tier, { name: string; tagline: string; perks: string[] }>;
-    /** The video tutor on its own, without the course (Eric, 2026-12-08). Prices: TUTOR_ONLY in lib/spanish.ts. */
-    tutorOnly: {
-      name: string;
-      badge: string;
-      tagline: string;
-      /** What the headline price buys: "10 minutes every weekday". */
-      lead: string;
-      tenHours: string;
-      tenHoursNote: string;
-      payg: string;
-      /** "10 min" */
-      minutes: (minutes: number) => string;
-      perks: string[];
-      cta: string;
-      note: string;
-    };
+    /** The Tutor plan's monthly allowance, in place of the longer lengths the other plans have:
+     *  "12 conversations a month, up to 5 minutes each". Numbers: TUTOR_PLAN in lib/spanish.ts. */
+    tutorAllowance: (conversations: number, minutes: number) => string;
     cta: string;
     trialNote: string;
     vat: string;
   };
-  guarantee: { title: string; body: string };
+  /** The 90-day guarantee, in the app's exact conditions; `plans` says which plans carry it (not the Tutor plan). */
+  guarantee: { title: string; body: string; plans: string };
   /** Shown where the app does not speak the page's language yet. */
   appLanguageNote?: string;
   faq: { title: string; items: { q: string; a: string }[] };

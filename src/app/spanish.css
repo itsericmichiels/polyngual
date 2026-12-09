@@ -1,6 +1,6 @@
 /* Polyngual Spanish landing page (/spanish, /spanish/<lang>). Premium and minimal (Eric, 2026-11-17, after Emil
    Kowalski's design-engineering notes): paper and ink, hairlines instead of boxes, Nunito Sans at 700 for headings,
-   one dark object (the news card) and one dark plan (Tutor Intensive). The Spanish flag is the accent (Eric, same
+   one dark object (the news card) and one dark plan (Essential). The Spanish flag is the accent (Eric, same
    day): a thin flag band across the top, a small flag before each eyebrow, red for the numbers and the shield,
    yellow for the savings and the new word. Checks stay ink: red ticks read as errors.
    Motion: one entrance for the hero (title leads, the rest follows with shrinking gaps), one entrance per section
@@ -512,7 +512,7 @@
 #news,
 #tutor,
 #plans,
-#tutor-only {
+#plan-tutor {
   scroll-margin-top: 24px;
 }
 
@@ -1301,7 +1301,7 @@
   margin-top: auto;
 }
 
-/* Tutor Intensive: the one dark plan. */
+/* Essential, the recommended plan: the one dark plan. */
 .s-plan-featured {
   background: var(--ink);
   color: var(--paper);
@@ -1356,90 +1356,13 @@
   clip-path: inset(0 100% 0 0);
 }
 
-/* Tutor only: a wide plan under the three, the details on the left and the prices on the right. */
-.s-solo {
-  margin-top: 16px;
-}
-
-/* One column (phones, tablets): the same order as the other plans, price before perks, the button last. */
-.s-solo-main,
-.s-solo-side {
-  display: contents;
-}
-
-.s-solo .s-plan-perks {
-  order: 1;
-}
-
-.s-solo .s-plan-cta,
-.s-solo-note {
-  order: 2;
-}
-
-@media (min-width: 960px) {
-  .s-solo-main,
-  .s-solo-side {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .s-solo .s-plan-perks,
-  .s-solo .s-plan-cta,
-  .s-solo-note {
-    order: 0;
-  }
-  .s-solo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(32px, 5vw, 64px);
-    padding: 36px;
-  }
-  .s-solo .s-plan-tagline {
-    min-height: 0;
-  }
-}
-
-.s-solo-badge {
-  margin: 0;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(198, 11, 30, 0.08);
-  color: var(--es-red);
-  font: 600 11px/1 var(--font-s-text), var(--font-body);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.s-solo-lead {
-  margin-top: -8px;
-  color: var(--ink-2);
-  font-weight: 600;
-}
-
-.s-solo-packs {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-}
-
-.s-solo-packs > span {
-  padding: 6px 10px;
-  border-radius: 10px;
-  box-shadow: inset 0 0 0 1px var(--hair-strong);
-  font-size: 0.88rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.s-solo-packs strong {
-  margin-left: 4px;
-}
-
-.s-solo-note {
-  color: var(--ink-3);
-  font-size: 0.85rem;
+/* The Tutor plan is monthly only: its allowance sits where the other plans list their longer lengths. */
+.s-plan-allowance {
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 /* ---------- Guarantee and fine print ---------- */
@@ -1461,6 +1384,12 @@
 .s-guarantee p {
   max-width: 44em;
   color: var(--ink-2);
+}
+
+.s-guarantee .s-guarantee-plans {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 0.88rem;
 }
 
 .s-fine {
