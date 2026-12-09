@@ -1,7 +1,7 @@
 // Polyngual Spanish (Spain): the landing page's languages, prices and app links.
-// Prices mirror the app's plans (repo exitohire-ai, apps/web/src/lib/polyngual/billing.ts, Eric 2026-11-16: no
-// 12-month plans, Couples for 3 and 6 months too; prices as Eric set them in Stripe, 2026-11-17):
-// change both together.
+// Prices mirror the app's plans (repo exitohire-ai, apps/web/src/lib/polyngual/billing.ts and tutor-plan.ts):
+// change both together. Since 2026-12-08 (Eric): Essential €50, Couples €80, and the €9.99 Tutor plan, the voice
+// tutor on its own; Tutor Intensive (€100) is gone. No 12-month plans (2026-11-16).
 
 import { appUrl } from './site.ts';
 
@@ -31,14 +31,28 @@ export function spanishAlternates(): Record<string, string> {
 }
 
 export type Months = 1 | 3 | 6;
-export type Tier = 'essential' | 'intensive' | 'couple';
+/** In the order the plans page shows them: the Tutor plan, Essential (recommended) in the middle, then Couples. */
+export type Tier = 'tutor' | 'essential' | 'couple';
 
 /** Euro cents, VAT included, by tier and length. */
 export const PRICES: Record<Tier, Partial<Record<Months, number>>> = {
+  tutor: { 1: 999 },
   essential: { 1: 5000, 3: 13500, 6: 25500 },
-  intensive: { 1: 10000, 3: 27000, 6: 49000 },
   couple: { 1: 8000, 3: 21000, 6: 39900 },
 };
+
+/** What the €9.99 Tutor plan gives each billing month: this many minutes with the video tutor, in conversations of
+ *  `conversationMinutes` (the app's TUTOR_PLAN_MONTHLY_MINUTES and TUTOR_PLAN_MINUTES, exitohire-ai
+ *  apps/web/src/lib/polyngual/tutor-plan.ts). */
+export const TUTOR_PLAN = { minutes: 10, conversationMinutes: 5 } as const;
+
+/** The minute packs a Tutor plan learner can buy once the month's minutes are used: one-off payments, and the minutes
+ *  do not expire (the app's TUTOR_PACKS, exitohire-ai apps/web/src/lib/polyngual/tutor-packs.ts). */
+export const TUTOR_PACKS = [
+  { minutes: 10, cents: 699 },
+  { minutes: 20, cents: 1199 },
+  { minutes: 30, cents: 1699 },
+] as const;
 
 export const monthsOf = (tier: Tier) => (Object.keys(PRICES[tier]).map(Number) as Months[]).sort((a, b) => a - b);
 export const perMonthCents = (tier: Tier, months: Months) => Math.round((PRICES[tier][months] ?? 0) / months);

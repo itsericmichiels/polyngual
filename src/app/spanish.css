@@ -1,6 +1,6 @@
 /* Polyngual Spanish landing page (/spanish, /spanish/<lang>). Premium and minimal (Eric, 2026-11-17, after Emil
    Kowalski's design-engineering notes): paper and ink, hairlines instead of boxes, Nunito Sans at 700 for headings,
-   one dark object (the news card) and one dark plan (Tutor Intensive). The Spanish flag is the accent (Eric, same
+   one dark object (the news card) and one dark plan (Essential). The Spanish flag is the accent (Eric, same
    day): a thin flag band across the top, a small flag before each eyebrow, red for the numbers and the shield,
    yellow for the savings and the new word. Checks stay ink: red ticks read as errors.
    Motion: one entrance for the hero (title leads, the rest follows with shrinking gaps), one entrance per section
@@ -477,8 +477,78 @@
 
 @media (min-width: 1040px) {
   .s-features {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
+}
+
+/* ---------- In-page links (header, desktop) ---------- */
+
+.s-nav {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  .s-nav {
+    display: flex;
+    gap: 28px;
+    margin-left: auto;
+    margin-right: 12px;
+    font: 600 14.5px/1 var(--font-s-text), var(--font-body);
+  }
+  .s-nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s-nav a:hover {
+    color: var(--ink);
+  }
+}
+
+/* The in-page links land with a little air above the section. */
+#news,
+#tutor,
+#plans,
+#plan-tutor {
+  scroll-margin-top: 24px;
+}
+
+/* ---------- A list with hairlines (the news and the tutor) ---------- */
+
+.s-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--hair);
+}
+
+.s-list li {
+  display: grid;
+  grid-template-columns: 2.2em 1fr;
+  gap: 4px 12px;
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--hair);
+}
+
+.s-list li .s-num {
+  padding-top: 0.3em;
+}
+
+.s-list h3 {
+  margin-bottom: 4px;
+}
+
+.s-list p {
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.s-list-plain li {
+  grid-template-columns: 1fr;
 }
 
 /* ---------- News ---------- */
@@ -486,69 +556,102 @@
 .s-news {
   display: grid;
   gap: 40px;
-  align-items: center;
+  align-items: start;
 }
 
-@media (min-width: 920px) {
+@media (min-width: 960px) {
   .s-news {
-    grid-template-columns: 1fr 1.05fr;
-    gap: 72px;
+    grid-template-columns: 1.12fr 1fr;
+    gap: clamp(48px, 6vw, 88px);
   }
 }
 
-.s-news-copy {
+/* The example story, the page's one dark object: as the app shows a story, with its town, the learner's words
+   marked, a tapped word's meaning, the reading and what comes next. */
+.s-story {
   display: grid;
-  gap: 16px;
-}
-
-.s-news-card {
+  gap: 22px;
   margin: 0;
-  padding: clamp(24px, 4vw, 40px);
+  padding: clamp(22px, 4vw, 40px);
   border-radius: var(--s-radius);
   background: var(--ink);
   color: var(--paper);
+  box-shadow: 0 30px 60px -30px rgba(2, 25, 64, 0.55);
 }
 
-.s-news-card figcaption {
+.s-story-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.s-story figcaption {
   font: 600 12px/1 var(--font-s-text), var(--font-body);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(251, 248, 243, 0.55);
 }
 
-.s-news-headline {
-  margin: 18px 0 22px;
-  font: 500 clamp(1.4rem, 1.1rem + 1.1vw, 1.9rem) / 1.32 var(--font-s-display), Georgia, serif;
+.s-level {
+  padding: 5px 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 196, 0, 0.55);
+  color: var(--es-yellow);
+  font: 700 11px/1 var(--font-s-text), var(--font-body);
+  letter-spacing: 0.1em;
+}
+
+.s-towns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-towns li {
+  padding: 6px 11px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-dark);
+  color: rgba(251, 248, 243, 0.6);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.s-towns li[aria-current] {
+  background: var(--paper);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.s-story-title {
+  margin: 4px 0 0;
+  font: 500 clamp(1.4rem, 1.1rem + 1.1vw, 1.95rem) / 1.3 var(--font-s-display), Georgia, serif;
   font-variation-settings: 'SOFT' 50;
   letter-spacing: -0.01em;
 }
 
-.s-news-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line-dark);
-  font-size: 0.9rem;
-  color: rgba(251, 248, 243, 0.62);
+.s-story-body {
+  margin: -6px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(251, 248, 243, 0.78);
 }
 
-.s-known,
-.s-fresh {
-  padding: 0.02em 0.22em;
+/* The learner's words: learning in yellow, to review in pink (as in the app), and the tapped word underlined. Once
+   the card is in view a highlighter passes over each in turn, then the tapped word's meaning appears. */
+.s-story mark {
+  position: relative;
+  z-index: 0;
+  padding: 0.02em 0.2em;
   border-radius: 0.3em;
+  background: none;
   color: inherit;
 }
 
-/* The news card explains the product: once it is in view, a highlighter passes over the word the learner knows,
-   then over the new one, and the legend appears after. */
-.s-news-headline mark {
-  position: relative;
-  z-index: 0;
-  background: none;
-}
-
-.s-news-headline mark::before {
+.s-story mark::before {
   content: '';
   position: absolute;
   inset: 0.06em 0;
@@ -557,37 +660,484 @@
   clip-path: inset(0 0 0 0);
 }
 
-.s-news-card[data-in] .s-news-headline mark::before {
+/* A marker, not a tint: the colour is solid and the word turns ink as the marker passes over it. */
+.s-story[data-in] mark::before {
   transition: clip-path 700ms var(--ease-in-out) var(--md, 450ms);
 }
 
-.s-news-headline .s-known::before {
-  background: rgba(44, 200, 189, 0.3);
+.s-story[data-in] .s-m-learning,
+.s-story[data-in] .s-m-review {
+  transition: color 250ms var(--ease-out) calc(var(--md, 450ms) + 250ms);
 }
 
-.s-news-headline .s-fresh::before {
-  --md: 1050ms;
-  background: rgba(255, 196, 0, 0.55);
+.s-story .s-m-learning,
+.s-story .s-m-review {
+  color: var(--ink);
 }
 
-.s-news-card[data-in] .s-news-legend {
-  transition: opacity 500ms var(--ease-out) 1500ms;
+.s-m-learning::before {
+  background: var(--es-yellow);
 }
 
-[data-reveal-on] .s-news-card:not([data-in]) .s-news-headline mark::before {
+.s-m-review {
+  --md: 1000ms;
+}
+
+.s-m-review::before {
+  background: #ff8fab;
+}
+
+.s-story-body .s-m-learning {
+  --md: 1300ms;
+}
+
+.s-m-tapped {
+  --md: 1600ms;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: rgba(251, 248, 243, 0.7);
+}
+
+.s-m-tapped::before {
+  background: rgba(251, 248, 243, 0.14);
+}
+
+[data-reveal-on] .s-story:not([data-in]) .s-m-learning,
+[data-reveal-on] .s-story:not([data-in]) .s-m-review {
+  color: inherit;
+}
+
+[data-reveal-on] .s-story:not([data-in]) mark::before {
   clip-path: inset(0 100% 0 0);
 }
 
-[data-reveal-on] .s-news-card:not([data-in]) .s-news-legend {
+/* The tapped word's meaning, in the visitor's language: a light sheet, as in the app. */
+.s-tap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.s-tap-label {
+  grid-column: 1 / -1;
+  font: 600 11px/1.2 var(--font-s-text), var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.s-tap-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 1.05rem;
+}
+
+.s-tap-word [lang='es'] {
+  font-weight: 700;
+}
+
+.s-tap-sep {
+  color: var(--ink-3);
+}
+
+.s-speaker {
+  color: var(--accent);
+}
+
+.s-story[data-in] .s-tap {
+  transition:
+    opacity 500ms var(--ease-out) 1900ms,
+    transform 500ms var(--ease-out) 1900ms;
+}
+
+[data-reveal-on] .s-story:not([data-in]) .s-tap {
   opacity: 0;
+  transform: translateY(6px);
 }
 
-.s-known {
-  background: rgba(44, 200, 189, 0.26);
+/* The reading: a play button, who reads, how far along, the speed. */
+.s-listen {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'play text speed'
+    'track track track';
+  gap: 12px 14px;
+  align-items: center;
 }
 
-.s-fresh {
-  background: rgba(255, 196, 0, 0.5);
+.s-play {
+  grid-area: play;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--es-yellow);
+  color: var(--ink);
+}
+
+.s-play svg {
+  margin-left: 2px;
+}
+
+.s-listen-text {
+  grid-area: text;
+  display: grid;
+  gap: 2px;
+  font-size: 0.95rem;
+}
+
+.s-listen-text small {
+  color: rgba(251, 248, 243, 0.6);
+  font-size: 0.82rem;
+}
+
+.s-speed {
+  grid-area: speed;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line-dark);
+  color: rgba(251, 248, 243, 0.7);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.s-track {
+  grid-area: track;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-dark);
+  overflow: hidden;
+}
+
+.s-track > span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--es-yellow);
+  transform-origin: left;
+}
+
+.s-story[data-in] .s-track > span {
+  transition: transform 2400ms var(--ease-out) 600ms;
+}
+
+[data-reveal-on] .s-story:not([data-in]) .s-track > span {
+  transform: scaleX(0);
+}
+
+@media (min-width: 560px) {
+  .s-listen {
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas: 'play text track speed';
+  }
+}
+
+.s-story-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.s-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.85rem;
+  color: rgba(251, 248, 243, 0.62);
+}
+
+.s-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.s-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.s-swatch-learning {
+  background: var(--es-yellow);
+}
+
+.s-swatch-review {
+  background: #ff8fab;
+}
+
+.s-story-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.s-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-dark);
+  color: rgba(251, 248, 243, 0.8);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.s-chip-talk {
+  background: rgba(251, 248, 243, 0.1);
+  color: var(--paper);
+  transition:
+    background-color 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.s-chip-talk:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s-chip-talk:hover {
+    background: rgba(251, 248, 243, 0.18);
+  }
+}
+
+/* ---------- Tutor ---------- */
+
+.s-tutor {
+  display: grid;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .s-tutor {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 6vw, 88px);
+  }
+  /* The conversation stays in view beside the longer column of copy. */
+  .s-chat {
+    position: sticky;
+    top: 32px;
+  }
+}
+
+.s-tutor-copy .s-head {
+  margin-bottom: 32px;
+}
+
+.s-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--hair-strong);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s-textlink:hover {
+    text-decoration-color: var(--accent);
+  }
+  .s-textlink:hover .s-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* The example conversation: a light card, Lucía's lines on the left, the learner's on the right in ink, the hint in
+   the learner's language between them, and the words the tutor brought back underneath. */
+.s-chat {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: clamp(20px, 3.4vw, 32px);
+  border-radius: var(--s-radius);
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--hair),
+    0 30px 60px -36px rgba(2, 25, 64, 0.35);
+}
+
+.s-chat-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.s-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--es-yellow), #ff8a3d 60%, var(--es-red));
+  color: #fff;
+  font: 600 1.15rem/1 var(--font-s-display), Georgia, serif;
+}
+
+.s-chat-who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.s-chat-who small {
+  color: var(--ink-3);
+  font-size: 0.85rem;
+}
+
+.s-chat-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.s-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--es-red);
+  box-shadow: 0 0 0 4px rgba(198, 11, 30, 0.14);
+}
+
+.s-chat-lines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-bubble {
+  max-width: 85%;
+  padding: 11px 15px;
+  border-radius: 18px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.s-bubble-tutor {
+  justify-self: start;
+  border-bottom-left-radius: 6px;
+  background: rgba(2, 25, 64, 0.05);
+}
+
+.s-bubble-you {
+  justify-self: end;
+  border-bottom-right-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.s-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-self: end;
+  gap: 4px 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 196, 0, 0.18);
+  color: #5c4000;
+  font-size: 0.9rem;
+}
+
+.s-hint [lang='es'] {
+  font-weight: 700;
+}
+
+.s-bulb {
+  color: #c98a00;
+}
+
+/* The lines arrive in order once the card is in view, as the conversation would. */
+.s-chat[data-in] .s-chat-lines li {
+  transition:
+    opacity 450ms var(--ease-out) var(--cd, 0ms),
+    transform 450ms var(--ease-out) var(--cd, 0ms);
+}
+
+.s-chat-lines li:nth-child(2) {
+  --cd: 500ms;
+}
+.s-chat-lines li:nth-child(3) {
+  --cd: 1000ms;
+}
+.s-chat-lines li:nth-child(4) {
+  --cd: 1450ms;
+}
+
+[data-reveal-on] .s-chat:not([data-in]) .s-chat-lines li {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.s-memory {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.s-memory p {
+  font: 600 11px/1.3 var(--font-s-text), var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.s-memory ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-memory li {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 105, 140, 0.16);
+  color: #8a1238;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.s-chat-cap {
+  color: var(--ink-3);
+  font: 600 11px/1 var(--font-s-text), var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 /* ---------- Plans ---------- */
@@ -751,7 +1301,7 @@
   margin-top: auto;
 }
 
-/* Tutor Intensive: the one dark plan. */
+/* Essential, the recommended plan: the one dark plan. */
 .s-plan-featured {
   background: var(--ink);
   color: var(--paper);
@@ -806,6 +1356,22 @@
   clip-path: inset(0 100% 0 0);
 }
 
+/* The Tutor plan is monthly only: its allowance and minute packs sit where the other plans list their longer lengths. */
+.s-plan-allowance {
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.s-plan-packs {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
 /* ---------- Guarantee and fine print ---------- */
 
 .s-guarantee {
@@ -825,6 +1391,12 @@
 .s-guarantee p {
   max-width: 44em;
   color: var(--ink-2);
+}
+
+.s-guarantee .s-guarantee-plans {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 0.88rem;
 }
 
 .s-fine {

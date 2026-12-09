@@ -1,16 +1,24 @@
 import { strict as assert } from 'node:assert';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { euro, monthsOf, perMonthCents, savingPercent, SPANISH_LANGS, spanishAlternates, spanishPath, spanishSignupHref } from './spanish.ts';
+import { euro, monthsOf, perMonthCents, PRICES, savingPercent, SPANISH_LANGS, spanishAlternates, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN } from './spanish.ts';
 
-test('prices match the app: Essential from €50, Tutor Intensive from €100, Couples from €80, no 12 months', () => {
+test('prices match the app: Tutor €9.99 (monthly only), Essential from €50, Couples from €80, no €100 plan', () => {
+  assert.deepEqual(monthsOf('tutor'), [1]);
+  assert.equal(perMonthCents('tutor', 1), 999);
+  assert.equal(euro(999, 'en'), '€9.99');
+  assert.match(euro(999, 'de'), /^9,99\s€$/);
   assert.deepEqual(monthsOf('essential').map((m) => perMonthCents('essential', m)), [5000, 4500, 4250]);
-  assert.deepEqual(monthsOf('intensive').map((m) => perMonthCents('intensive', m)), [10000, 9000, 8167]);
   assert.deepEqual(monthsOf('couple').map((m) => perMonthCents('couple', m)), [8000, 7000, 6650]);
-  // Savings are rounded down, never overstated: 12.5% → 12, 16.9% → 16, 18.3% → 18.
+  // Savings are rounded down, never overstated: 12.5% → 12, 16.9% → 16.
   assert.deepEqual(monthsOf('essential').map((m) => savingPercent('essential', m)), [0, 10, 15]);
   assert.deepEqual(monthsOf('couple').map((m) => savingPercent('couple', m)), [0, 12, 16]);
-  assert.deepEqual(monthsOf('intensive').map((m) => savingPercent('intensive', m)), [0, 10, 18]);
+  assert.deepEqual(Object.keys(PRICES).sort(), ['couple', 'essential', 'tutor']);
+});
+
+test('the Tutor plan matches the app: 10 video-tutor minutes a month, then packs of 10, 20 or 30 minutes', () => {
+  assert.deepEqual(TUTOR_PLAN, { minutes: 10, conversationMinutes: 5 });
+  assert.deepEqual(TUTOR_PACKS.map((pack) => [pack.minutes, euro(pack.cents, 'en')]), [[10, '€6.99'], [20, '€11.99'], [30, '€16.99']]);
 });
 
 test('formats euros per language', () => {

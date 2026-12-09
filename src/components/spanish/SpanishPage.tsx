@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { SpanishPageContent } from '@/content/spanish/types';
 import { CONTACT_EMAIL, SOCIAL_LINKS, SPANISH_YOUTUBE } from '@/lib/site';
-import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, type Tier } from '@/lib/spanish';
+import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN, type Tier } from '@/lib/spanish';
 import { RevealObserver } from '@/components/RevealObserver';
 import { spanishDisplay, spanishText } from '@/lib/spanish-fonts';
 import { SpanishCta } from './SpanishCta';
@@ -11,11 +11,16 @@ import '@/app/spanish.css';
 // Polyngual Spanish's landing page (polyngual.app/spanish and /spanish/<lang>), for Northern Europeans who live on
 // the Costa del Sol (Eric, 2026-11-15). A premium, minimal design (Eric, 2026-11-17, after Emil Kowalski's
 // design-engineering notes): paper and ink, hairlines instead of boxes, one dark object (the news card) and one dark
-// plan (Tutor Intensive), the Spanish flag as the accent, one entrance for the hero and one per section, and a news
+// plan (Essential, the recommended one), the Spanish flag as the accent, one entrance for the hero and one per section, and a news
 // card that shows how the highlights work (spanish.css has the motion). Server-rendered; the only client code is the
 // tracked CTA and the reveals.
+// 2026-12-08 (Eric): the news and the tutor lead the page, right after the hero, each with an example of what the
+// learner sees in the app. The plans are the app's three (Eric, 2026-12-08: no €100 Tutor Intensive): the €9.99 Tutor
+// plan, the voice tutor on its own, beside Essential and Couples.
 
-const TIERS: Tier[] = ['essential', 'intensive', 'couple'];
+/** Tutor, then Essential (recommended) in the middle, then Couples. */
+const TIERS: Tier[] = ['tutor', 'essential', 'couple'];
+const FEATURED: Tier = 'essential';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -58,25 +63,109 @@ function Shield() {
   );
 }
 
-/** The news headline with its known and new words marked. */
-function Highlighted({ t }: { t: SpanishPageContent }) {
-  const parts = t.news.headline.split(new RegExp(`(${t.news.known}|${t.news.fresh})`));
+// The examples' Spanish, the same on every language's page. The news story is written the way the app writes its
+// stories (A1, the Spanish of Spain, from a town hall's news); the conversation is the tutor's way of helping: a hint
+// in the learner's language, then the right word said back in a question.
+const STORY = {
+  town: 'Fuengirola',
+  level: 'A1',
+  title: 'El mercadillo de Fuengirola abre este martes con nuevos puestos de fruta y verdura.',
+  body: 'El ayuntamiento dice que hay más sitio para aparcar. El mercadillo abre a las nueve y cierra a las dos.',
+  tapped: 'ayuntamiento',
+};
+const TOWNS = ['Estepona', 'Marbella', 'Fuengirola', 'Torremolinos', 'Málaga', 'Nerja'];
+const CHAT = {
+  name: 'Lucía',
+  role: 'Tu vecina',
+  opening: '¡Hola! ¿Fuiste al mercadillo el martes?',
+  reply: 'Sí. Compré fruta en un… eh…',
+  word: 'puesto',
+  recast: '¿En un puesto nuevo? ¡Qué bien! ¿Y cuánto costó?',
+  remembered: ['el martes', 'puesto', '¿cuánto…?'],
+};
+
+type Mark = 'learning' | 'review' | 'tapped';
+
+/** Spanish text with some of its words marked, as the app marks a learner's words in a story. */
+function Marked({ text, marks, titles }: { text: string; marks: Map<string, Mark>; titles: Partial<Record<Mark, string>> }) {
+  const parts = text.split(new RegExp(`(${[...marks.keys()].join('|')})`));
   return (
     <>
-      {parts.map((part, i) =>
-        part === t.news.known ? (
-          <mark key={i} className="s-known" title={t.news.knownLabel}>
-            {part}
-          </mark>
-        ) : part === t.news.fresh ? (
-          <mark key={i} className="s-fresh" title={t.news.freshLabel}>
+      {parts.map((part, i) => {
+        const mark = marks.get(part);
+        return mark ? (
+          <mark key={i} className={`s-m s-m-${mark}`} title={titles[mark]}>
             {part}
           </mark>
         ) : (
           <span key={i}>{part}</span>
-        ),
-      )}
+        );
+      })}
     </>
+  );
+}
+
+function Play() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden focusable="false">
+      <path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function Speaker() {
+  return (
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden focusable="false" className="s-speaker">
+      <path d="M3.5 7.5h3l4-3.2v11.4l-4-3.2h-3z" fill="currentColor" />
+      <path d="M13.4 7.2a4 4 0 0 1 0 5.6M15.6 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Mic() {
+  return (
+    <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden focusable="false">
+      <rect x="7.2" y="2.5" width="5.6" height="9.5" rx="2.8" fill="currentColor" />
+      <path d="M4.8 9.6a5.2 5.2 0 0 0 10.4 0M10 14.8v2.7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Bulb() {
+  return (
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden focusable="false" className="s-bulb">
+      <path d="M10 2.6a5.4 5.4 0 0 0-3.3 9.7c.6.5 1 1.1 1 1.9h4.6c0-.8.4-1.4 1-1.9A5.4 5.4 0 0 0 10 2.6z" fill="currentColor" />
+      <path d="M8 16.3h4M8.6 18h2.8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg className="s-arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden focusable="false">
+      <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** A list with a hairline above each item: a quiet number (or none), a title and a line. */
+function List({ items, label, numbered = true }: { items: { title: string; body: string }[]; label: string; numbered?: boolean }) {
+  return (
+    <ol className={`s-list${numbered ? '' : ' s-list-plain'}`} aria-label={label} data-reveal>
+      {items.map((item, i) => (
+        <li key={item.title}>
+          {numbered ? (
+            <span className="s-num" aria-hidden>
+              {pad(i + 1)}
+            </span>
+          ) : null}
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -100,6 +189,7 @@ function Points({ items, label }: { items: { title: string; body: string }[]; la
 export function SpanishPage({ t }: { t: SpanishPageContent }) {
   const { lang } = t;
   const href = (placement: string) => spanishSignupHref(lang, placement);
+  const markTitles = { learning: t.news.learningLabel, review: t.news.reviewLabel, tapped: t.news.tapLabel };
 
   return (
     <div className={`s-page ${spanishDisplay.variable} ${spanishText.variable}`}>
@@ -109,6 +199,11 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
         <Link href={spanishPath(lang)} className="s-logo" aria-label="Polyngual">
           <Image src="/polyngual-wordmark-dark.png" alt="Polyngual" width={900} height={204} sizes="124px" priority />
         </Link>
+        <nav className="s-nav" aria-label="Polyngual">
+          <a href="#news">{t.nav.news}</a>
+          <a href="#tutor">{t.nav.tutor}</a>
+          <a href="#plans">{t.nav.plans}</a>
+        </nav>
         <SpanishCta href={href('header')} label={t.nav.cta} lang={lang} placement="header" className="btn s-btn-quiet" />
       </header>
 
@@ -136,13 +231,144 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
           </aside>
         </section>
 
-        <section className="s-section shell" aria-labelledby="year-title">
+        {/* The news: an example story as the app shows it (the dark object), beside what happens with it. */}
+        <section className="s-section shell" id="news" aria-labelledby="news-title">
           <div className="s-head" data-reveal>
-            <p className="s-eyebrow">{t.year.eyebrow}</p>
-            <h2 id="year-title">{t.year.title}</h2>
-            <p className="s-lede">{t.year.body}</p>
+            <p className="s-eyebrow">{t.news.eyebrow}</p>
+            <h2 id="news-title">{t.news.title}</h2>
+            <p className="s-lede">{t.news.body}</p>
           </div>
-          <Points items={t.year.points} label={t.year.title} />
+          <div className="s-news">
+            <figure className="s-story" data-reveal>
+              <div className="s-story-top">
+                <figcaption>
+                  {t.news.label} · {t.news.today}
+                </figcaption>
+                <span className="s-level">{STORY.level}</span>
+              </div>
+              <ul className="s-towns" aria-label={t.news.towns}>
+                {TOWNS.map((town) => (
+                  <li key={town} aria-current={town === STORY.town ? 'true' : undefined}>
+                    {town}
+                  </li>
+                ))}
+              </ul>
+              <p lang="es" className="s-story-title">
+                <Marked text={STORY.title} marks={new Map<string, Mark>([['mercadillo', 'learning'], ['puestos', 'review']])} titles={markTitles} />
+              </p>
+              <p lang="es" className="s-story-body">
+                <Marked text={STORY.body} marks={new Map<string, Mark>([[STORY.tapped, 'tapped'], ['mercadillo', 'learning']])} titles={markTitles} />
+              </p>
+              <div className="s-tap">
+                <span className="s-tap-label">{t.news.tapLabel}</span>
+                <span className="s-tap-word">
+                  <span lang="es">{STORY.tapped}</span>
+                  <span className="s-tap-sep" aria-hidden>
+                    →
+                  </span>
+                  <span>{t.news.tapMeaning}</span>
+                </span>
+                <Speaker />
+              </div>
+              <div className="s-listen">
+                <span className="s-play">
+                  <Play />
+                </span>
+                <span className="s-listen-text">
+                  <strong>{t.news.listen}</strong>
+                  <small>{t.news.readBy}</small>
+                </span>
+                <span className="s-track" aria-hidden>
+                  <span />
+                </span>
+                <span className="s-speed" aria-hidden>
+                  0.8×
+                </span>
+              </div>
+              <div className="s-story-foot">
+                <div className="s-legend">
+                  <span>
+                    <i className="s-swatch s-swatch-learning" aria-hidden /> {t.news.learningLabel}
+                  </span>
+                  <span>
+                    <i className="s-swatch s-swatch-review" aria-hidden /> {t.news.reviewLabel}
+                  </span>
+                </div>
+                <div className="s-story-next">
+                  <span className="s-chip">{t.news.questions}</span>
+                  <a href="#tutor" className="s-chip s-chip-talk">
+                    <Mic /> {t.news.talk}
+                  </a>
+                </div>
+              </div>
+            </figure>
+            <List items={t.news.points} label={t.news.title} />
+          </div>
+        </section>
+
+        {/* The tutor: what it does, beside an example conversation with the words it brought back. */}
+        <section className="s-section shell" id="tutor" aria-labelledby="tutor-title">
+          <div className="s-tutor">
+            <div className="s-tutor-copy">
+              <div className="s-head" data-reveal>
+                <p className="s-eyebrow">{t.tutor.eyebrow}</p>
+                <h2 id="tutor-title">{t.tutor.title}</h2>
+                <p className="s-lede">{t.tutor.body}</p>
+              </div>
+              <List items={t.tutor.points} label={t.tutor.title} numbered={false} />
+              <a href="#plan-tutor" className="s-textlink">
+                {t.tutor.onlyLink}
+                <Arrow />
+              </a>
+            </div>
+            <figure className="s-chat" data-reveal>
+              <div className="s-chat-top">
+                <span className="s-avatar" aria-hidden>
+                  L
+                </span>
+                <span className="s-chat-who">
+                  <strong>{CHAT.name}</strong>
+                  <small>
+                    <span lang="es">{CHAT.role}</span> · {t.tutor.card.role}
+                  </small>
+                </span>
+                <span className="s-chat-time" aria-hidden>
+                  <span className="s-live" />
+                  4:12
+                </span>
+              </div>
+              <ol className="s-chat-lines">
+                <li className="s-bubble s-bubble-tutor">
+                  <span className="sr-only">{CHAT.name}: </span>
+                  <span lang="es">{CHAT.opening}</span>
+                </li>
+                <li className="s-bubble s-bubble-you">
+                  <span className="sr-only">{t.tutor.card.you}: </span>
+                  <span lang="es">{CHAT.reply}</span>
+                </li>
+                <li className="s-hint">
+                  <Bulb />
+                  <strong>{t.tutor.card.hint}</strong>
+                  <span>
+                    <span lang="es">{CHAT.word}</span> = {t.tutor.card.stall}
+                  </span>
+                </li>
+                <li className="s-bubble s-bubble-tutor">
+                  <span className="sr-only">{CHAT.name}: </span>
+                  <span lang="es">{CHAT.recast}</span>
+                </li>
+              </ol>
+              <div className="s-memory">
+                <p>{t.tutor.card.memory}</p>
+                <ul lang="es">
+                  {CHAT.remembered.map((word) => (
+                    <li key={word}>{word}</li>
+                  ))}
+                </ul>
+              </div>
+              <figcaption className="s-chat-cap">{t.news.label}</figcaption>
+            </figure>
+          </div>
         </section>
 
         <section className="s-section shell" aria-labelledby="features-title">
@@ -161,25 +387,13 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
           </ul>
         </section>
 
-        <section className="s-section shell s-news" aria-labelledby="news-title">
-          <div className="s-news-copy" data-reveal>
-            <h2 id="news-title">{t.news.title}</h2>
-            <p className="s-lede">{t.news.body}</p>
+        <section className="s-section shell" aria-labelledby="year-title">
+          <div className="s-head" data-reveal>
+            <p className="s-eyebrow">{t.year.eyebrow}</p>
+            <h2 id="year-title">{t.year.title}</h2>
+            <p className="s-lede">{t.year.body}</p>
           </div>
-          <figure className="s-news-card" data-reveal>
-            <figcaption>{t.news.label} · Fuengirola</figcaption>
-            <p lang="es" className="s-news-headline">
-              <Highlighted t={t} />
-            </p>
-            <div className="s-news-legend">
-              <span>
-                <mark className="s-known">{t.news.known}</mark> {t.news.knownLabel}
-              </span>
-              <span>
-                <mark className="s-fresh">{t.news.fresh}</mark> {t.news.freshLabel}
-              </span>
-            </div>
-          </figure>
+          <Points items={t.year.points} label={t.year.title} />
         </section>
 
         <section className="s-section shell" aria-labelledby="steps-title">
@@ -198,18 +412,27 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
           <ul className="s-plans" data-reveal>
             {TIERS.map((tier) => {
               const text = t.pricing.tiers[tier];
-              const intensive = tier === 'intensive';
+              const featured = tier === FEATURED;
               const longer = monthsOf(tier).filter((months) => months > 1);
               return (
-                <li key={tier} className={`s-plan${intensive ? ' s-plan-featured' : ''}`} data-tier={tier}>
+                <li key={tier} id={`plan-${tier}`} className={`s-plan${featured ? ' s-plan-featured' : ''}`} data-tier={tier}>
                   <div className="s-plan-top">
                     <h3>{text.name}</h3>
-                    {intensive ? <p className="s-plan-badge">{t.pricing.recommended}</p> : null}
+                    {featured ? <p className="s-plan-badge">{t.pricing.recommended}</p> : null}
                   </div>
                   <p className="s-plan-tagline">{text.tagline}</p>
                   <p className="s-plan-price">
                     <strong>{euro(PRICES[tier][1] ?? 0, lang)}</strong> <span>{t.pricing.perMonth}</span>
                   </p>
+                  {/* The Tutor plan is monthly only: its allowance and the minute packs take the place of the longer lengths. */}
+                  {tier === 'tutor' ? (
+                    <div className="s-plan-allowance">
+                      <p>{t.pricing.tutorAllowance(TUTOR_PLAN.minutes, TUTOR_PLAN.conversationMinutes)}</p>
+                      <p className="s-plan-packs">
+                        {t.pricing.tutorPacks(TUTOR_PACKS.map((pack) => ({ minutes: pack.minutes, price: euro(pack.cents, lang) })))}
+                      </p>
+                    </div>
+                  ) : (
                   <ul className="s-plan-longer">
                     {longer.map((months) => (
                       <li key={months}>
@@ -222,6 +445,7 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                       </li>
                     ))}
                   </ul>
+                  )}
                   <ul className="s-plan-perks">
                     {text.perks.map((perk) => (
                       <li key={perk}>
@@ -235,17 +459,19 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                     label={t.pricing.cta}
                     lang={lang}
                     placement={`plan-${tier}`}
-                    className={`btn s-btn s-plan-cta${intensive ? ' s-btn-light' : ''}`}
+                    className={`btn s-btn s-plan-cta${featured ? ' s-btn-light' : ''}`}
                   />
                 </li>
               );
             })}
           </ul>
+
           <div className="s-guarantee" data-reveal>
             <Shield />
             <div>
               <h3>{t.guarantee.title}</h3>
               <p>{t.guarantee.body}</p>
+              <p className="s-guarantee-plans">{t.guarantee.plans}</p>
             </div>
           </div>
           <p className="s-fine">
