@@ -102,8 +102,8 @@ export const nl: SpanishPageContent = {
     tiers: {
       tutor: {
         name: 'Tutor',
-        tagline: 'Alleen de AI-gesprekstutor, om te oefenen met spreken.',
-        perks: ['De spraaktutor met Spaans uit Spanje', 'Echte situaties: het café, de markt, de dokter, het gemeentehuis', 'Eén verbetering tegelijk, en woorden om te oefenen na elk gesprek', 'Geen cursus of lokaal nieuws: stap altijd over naar Essential'],
+        tagline: 'Alleen de AI-videotutor, om te oefenen met spreken.',
+        perks: ['De videotutor met Spaans uit Spanje', 'Echte situaties: het café, de markt, de dokter, het gemeentehuis', 'Eén verbetering tegelijk, en woorden om te oefenen na elk gesprek', 'Geen cursus of lokaal nieuws: stap altijd over naar Essential'],
       },
       essential: {
         name: 'Essential',
@@ -116,7 +116,8 @@ export const nl: SpanishPageContent = {
         perks: ['Twee personen, elk met een eigen cursus en voortgang', 'Elk met een eigen spraaktutor: tot 15 minuten per dag'],
       },
     },
-    tutorAllowance: (conversations, minutes) => `${conversations} gesprekken per maand, elk tot ${minutes} minuten`,
+    tutorAllowance: (minutes, conversationMinutes) => `${minutes} minuten per maand met de videotutor, in gesprekken van ${conversationMinutes} minuten`,
+    tutorPacks: (packs) => `Meer minuten wanneer je wilt: ${packs.map((pack) => `${pack.minutes} voor ${pack.price}`).join(', ')}. Eenmalig betaald, en ze vervallen niet.`,
     cta: 'Start je gratis week',
     trialNote: 'Je kiest je abonnement in de app na je gratis week.',
     vat: 'Prijzen in euro, inclusief btw. Altijd opzegbaar.',
@@ -137,7 +138,7 @@ export const nl: SpanishPageContent = {
       { q: 'Kan ik opzeggen?', a: 'Ja, altijd, op je abonnementspagina. Je houdt toegang tot het einde van de betaalde periode, en je kunt binnen 14 dagen na je eerste betaling herroepen en alles terugkrijgen.' },
       { q: 'Kunnen mijn partner en ik samen leren?', a: 'Ja. Het abonnement voor stellen geeft twee personen met één betaling, elk met een eigen cursus en voortgang.' },
       { q: 'Moet ik iets installeren?', a: 'Nee. Polyngual werkt in de browser op je telefoon, tablet of computer.' },
-      { q: 'Kan ik alleen de tutor nemen?', a: 'Ja. Het Tutor-abonnement is de spraaktutor los, zonder de cursus en het lokale nieuws. Begin met je gratis week en kies het daarna op je abonnementspagina. Je kunt altijd overstappen naar Essential.' },
+      { q: 'Kan ik alleen de tutor nemen?', a: 'Ja. Het Tutor-abonnement is de videotutor los, zonder de cursus en het lokale nieuws. Je krijgt elke maand minuten en kunt er altijd meer bijkopen. Begin met je gratis week en kies het daarna op je abonnementspagina. Je kunt altijd overstappen naar Essential.' },
     ],
   },
   final: {

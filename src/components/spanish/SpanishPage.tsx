@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { SpanishPageContent } from '@/content/spanish/types';
 import { CONTACT_EMAIL, SOCIAL_LINKS, SPANISH_YOUTUBE } from '@/lib/site';
-import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PLAN, type Tier } from '@/lib/spanish';
+import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN, type Tier } from '@/lib/spanish';
 import { RevealObserver } from '@/components/RevealObserver';
 import { spanishDisplay, spanishText } from '@/lib/spanish-fonts';
 import { SpanishCta } from './SpanishCta';
@@ -424,9 +424,14 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                   <p className="s-plan-price">
                     <strong>{euro(PRICES[tier][1] ?? 0, lang)}</strong> <span>{t.pricing.perMonth}</span>
                   </p>
-                  {/* The Tutor plan is monthly only: its allowance takes the place of the longer lengths. */}
+                  {/* The Tutor plan is monthly only: its allowance and the minute packs take the place of the longer lengths. */}
                   {tier === 'tutor' ? (
-                    <p className="s-plan-allowance">{t.pricing.tutorAllowance(TUTOR_PLAN.conversations, TUTOR_PLAN.minutes)}</p>
+                    <div className="s-plan-allowance">
+                      <p>{t.pricing.tutorAllowance(TUTOR_PLAN.minutes, TUTOR_PLAN.conversationMinutes)}</p>
+                      <p className="s-plan-packs">
+                        {t.pricing.tutorPacks(TUTOR_PACKS.map((pack) => ({ minutes: pack.minutes, price: euro(pack.cents, lang) })))}
+                      </p>
+                    </div>
                   ) : (
                   <ul className="s-plan-longer">
                     {longer.map((months) => (

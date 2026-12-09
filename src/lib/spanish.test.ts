@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { euro, monthsOf, perMonthCents, PRICES, savingPercent, SPANISH_LANGS, spanishAlternates, spanishPath, spanishSignupHref, TUTOR_PLAN } from './spanish.ts';
+import { euro, monthsOf, perMonthCents, PRICES, savingPercent, SPANISH_LANGS, spanishAlternates, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN } from './spanish.ts';
 
 test('prices match the app: Tutor €9.99 (monthly only), Essential from €50, Couples from €80, no €100 plan', () => {
   assert.deepEqual(monthsOf('tutor'), [1]);
@@ -16,8 +16,9 @@ test('prices match the app: Tutor €9.99 (monthly only), Essential from €50, 
   assert.deepEqual(Object.keys(PRICES).sort(), ['couple', 'essential', 'tutor']);
 });
 
-test('the Tutor plan matches the app: 12 conversations a month of up to 5 minutes', () => {
-  assert.deepEqual(TUTOR_PLAN, { conversations: 12, minutes: 5 });
+test('the Tutor plan matches the app: 10 video-tutor minutes a month, then packs of 10, 20 or 30 minutes', () => {
+  assert.deepEqual(TUTOR_PLAN, { minutes: 10, conversationMinutes: 5 });
+  assert.deepEqual(TUTOR_PACKS.map((pack) => [pack.minutes, euro(pack.cents, 'en')]), [[10, '€6.99'], [20, '€11.99'], [30, '€16.99']]);
 });
 
 test('formats euros per language', () => {

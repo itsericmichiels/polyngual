@@ -41,9 +41,18 @@ export const PRICES: Record<Tier, Partial<Record<Months, number>>> = {
   couple: { 1: 8000, 3: 21000, 6: 39900 },
 };
 
-/** What the €9.99 Tutor plan gives each billing month: conversations with the voice tutor, each up to this many minutes
- *  (the app's TUTOR_PLAN_CONVERSATIONS and TUTOR_PLAN_MINUTES, exitohire-ai apps/web/src/lib/polyngual/tutor-plan.ts). */
-export const TUTOR_PLAN = { conversations: 12, minutes: 5 } as const;
+/** What the €9.99 Tutor plan gives each billing month: this many minutes with the video tutor, in conversations of
+ *  `conversationMinutes` (the app's TUTOR_PLAN_MONTHLY_MINUTES and TUTOR_PLAN_MINUTES, exitohire-ai
+ *  apps/web/src/lib/polyngual/tutor-plan.ts). */
+export const TUTOR_PLAN = { minutes: 10, conversationMinutes: 5 } as const;
+
+/** The minute packs a Tutor plan learner can buy once the month's minutes are used: one-off payments, and the minutes
+ *  do not expire (the app's TUTOR_PACKS, exitohire-ai apps/web/src/lib/polyngual/tutor-packs.ts). */
+export const TUTOR_PACKS = [
+  { minutes: 10, cents: 699 },
+  { minutes: 20, cents: 1199 },
+  { minutes: 30, cents: 1699 },
+] as const;
 
 export const monthsOf = (tier: Tier) => (Object.keys(PRICES[tier]).map(Number) as Months[]).sort((a, b) => a - b);
 export const perMonthCents = (tier: Tier, months: Months) => Math.round((PRICES[tier][months] ?? 0) / months);

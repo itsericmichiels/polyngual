@@ -114,8 +114,8 @@ export const en: SpanishPageContent = {
     tiers: {
       tutor: {
         name: 'Tutor',
-        tagline: 'Just the AI conversation tutor, for speaking practice.',
-        perks: ['The Spain-Spanish voice tutor', 'Real scenes: the café, the market, the doctor, the town hall', 'One correction at a time, and words to practise after each talk', 'No course or local news: upgrade to Essential any time'],
+        tagline: 'Just the AI video tutor, for speaking practice.',
+        perks: ['The Spain-Spanish video tutor', 'Real scenes: the café, the market, the doctor, the town hall', 'One correction at a time, and words to practise after each talk', 'No course or local news: upgrade to Essential any time'],
       },
       essential: {
         name: 'Essential',
@@ -128,7 +128,8 @@ export const en: SpanishPageContent = {
         perks: ['Two learners, each with their own course and progress', 'Each with their own voice tutor: up to 15 minutes a day'],
       },
     },
-    tutorAllowance: (conversations, minutes) => `${conversations} conversations a month, up to ${minutes} minutes each`,
+    tutorAllowance: (minutes, conversationMinutes) => `${minutes} minutes a month with the video tutor, in ${conversationMinutes}-minute conversations`,
+    tutorPacks: (packs) => `More minutes when you want them: ${packs.map((pack) => `${pack.minutes} for ${pack.price}`).join(', ')}. One-off payments; they don’t expire.`,
     cta: 'Start your free week',
     trialNote: 'Choose your plan inside the app after your free week.',
     vat: 'Prices in euros, VAT included. Cancel at any time.',
@@ -148,7 +149,7 @@ export const en: SpanishPageContent = {
       { q: 'Can I cancel?', a: 'Yes, at any time from your plan page. You keep access until the end of the period you paid for, and you can withdraw within 14 days of your first payment for a full refund.' },
       { q: 'Can my partner and I learn together?', a: 'Yes. The couples plan gives you two learners with one payment, each with their own course and progress.' },
       { q: 'Do I need to install anything?', a: 'No. Polyngual works in the browser on your phone, tablet or computer.' },
-      { q: 'Can I have just the tutor?', a: 'Yes. The Tutor plan is the voice tutor on its own, without the course or the local news. Start with your free week, then choose it on your plan page. You can move up to Essential at any time.' },
+      { q: 'Can I have just the tutor?', a: 'Yes. The Tutor plan is the video tutor on its own, without the course or the local news. You get minutes every month, and can buy more whenever you want. Start with your free week, then choose it on your plan page. You can move up to Essential at any time.' },
     ],
   },
   final: {

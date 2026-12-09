@@ -70,8 +70,11 @@ export type SpanishPageContent = {
     save: (percent: number) => string;
     tiers: Record<Tier, { name: string; tagline: string; perks: string[] }>;
     /** The Tutor plan's monthly allowance, in place of the longer lengths the other plans have:
-     *  "12 conversations a month, up to 5 minutes each". Numbers: TUTOR_PLAN in lib/spanish.ts. */
-    tutorAllowance: (conversations: number, minutes: number) => string;
+     *  "10 minutes a month with the video tutor, in 5-minute conversations". Numbers: TUTOR_PLAN in lib/spanish.ts. */
+    tutorAllowance: (minutes: number, conversationMinutes: number) => string;
+    /** The minute packs, under the allowance: "More minutes when you want them: 10 for €6.99, …". `packs` is
+     *  TUTOR_PACKS in lib/spanish.ts, with each price formatted. */
+    tutorPacks: (packs: { minutes: number; price: string }[]) => string;
     cta: string;
     trialNote: string;
     vat: string;

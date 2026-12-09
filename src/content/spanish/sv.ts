@@ -102,8 +102,8 @@ export const sv: SpanishPageContent = {
     tiers: {
       tutor: {
         name: 'Tutor',
-        tagline: 'Bara AI-samtalstutorn, för att öva på att prata.',
-        perks: ['Rösttutorn på spanska från Spanien', 'Riktiga situationer: kaféet, marknaden, läkaren, stadshuset', 'En rättelse i taget och ord att öva på efter varje samtal', 'Utan kurs och lokala nyheter: byt till Essential när du vill'],
+        tagline: 'Bara AI-videotutorn, för att öva på att prata.',
+        perks: ['Videotutorn på spanska från Spanien', 'Riktiga situationer: kaféet, marknaden, läkaren, stadshuset', 'En rättelse i taget och ord att öva på efter varje samtal', 'Utan kurs och lokala nyheter: byt till Essential när du vill'],
       },
       essential: {
         name: 'Essential',
@@ -116,7 +116,8 @@ export const sv: SpanishPageContent = {
         perks: ['Två personer, var och en med egen kurs och egna framsteg', 'Var och en med egen rösttutor: upp till 15 minuter om dagen'],
       },
     },
-    tutorAllowance: (conversations, minutes) => `${conversations} samtal i månaden, upp till ${minutes} minuter vardera`,
+    tutorAllowance: (minutes, conversationMinutes) => `${minutes} minuter i månaden med videotutorn, i samtal på ${conversationMinutes} minuter`,
+    tutorPacks: (packs) => `Fler minuter när du vill: ${packs.map((pack) => `${pack.minutes} för ${pack.price}`).join(', ')}. Engångsbetalning, och de går inte ut.`,
     cta: 'Starta din gratisvecka',
     trialNote: 'Du väljer abonnemang i appen efter din gratisvecka.',
     vat: 'Priser i euro, inklusive moms. Säg upp när du vill.',
@@ -136,7 +137,7 @@ export const sv: SpanishPageContent = {
       { q: 'Kan jag säga upp?', a: 'Ja, när som helst på din abonnemangssida. Du behåller tillgången till slutet av perioden du betalat för, och du kan ångra dig inom 14 dagar efter din första betalning och få allt tillbaka.' },
       { q: 'Kan min partner och jag lära oss tillsammans?', a: 'Ja. Parabonnemanget ger två personer med en betalning, var och en med egen kurs och egna framsteg.' },
       { q: 'Behöver jag installera något?', a: 'Nej. Polyngual fungerar i webbläsaren på mobilen, surfplattan eller datorn.' },
-      { q: 'Kan jag ha bara tutorn?', a: 'Ja. Tutor-abonnemanget är rösttutorn för sig, utan kursen och de lokala nyheterna. Börja med din gratisvecka och välj det sedan på din abonnemangssida. Du kan byta till Essential när du vill.' },
+      { q: 'Kan jag ha bara tutorn?', a: 'Ja. Tutor-abonnemanget är videotutorn för sig, utan kursen och de lokala nyheterna. Du får minuter varje månad och kan köpa fler när du vill. Börja med din gratisvecka och välj det sedan på din abonnemangssida. Du kan byta till Essential när du vill.' },
     ],
   },
   final: {

@@ -102,8 +102,8 @@ export const no: SpanishPageContent = {
     tiers: {
       tutor: {
         name: 'Tutor',
-        tagline: 'Bare AI-samtaletutoren, for å øve på å snakke.',
-        perks: ['Stemmetutoren på spansk fra Spania', 'Ekte situasjoner: kafeen, markedet, legen, rådhuset', 'Én rettelse om gangen og ord å øve på etter hver samtale', 'Uten kurs og lokale nyheter: bytt til Essential når som helst'],
+        tagline: 'Bare AI-videotutoren, for å øve på å snakke.',
+        perks: ['Videotutoren på spansk fra Spania', 'Ekte situasjoner: kafeen, markedet, legen, rådhuset', 'Én rettelse om gangen og ord å øve på etter hver samtale', 'Uten kurs og lokale nyheter: bytt til Essential når som helst'],
       },
       essential: {
         name: 'Essential',
@@ -116,7 +116,8 @@ export const no: SpanishPageContent = {
         perks: ['To personer, hver med eget kurs og egen fremgang', 'Hver med sin egen stemmetutor: opptil 15 minutter om dagen'],
       },
     },
-    tutorAllowance: (conversations, minutes) => `${conversations} samtaler i måneden, opptil ${minutes} minutter hver`,
+    tutorAllowance: (minutes, conversationMinutes) => `${minutes} minutter i måneden med videotutoren, i samtaler på ${conversationMinutes} minutter`,
+    tutorPacks: (packs) => `Flere minutter når du vil: ${packs.map((pack) => `${pack.minutes} for ${pack.price}`).join(', ')}. Engangsbetaling, og de utløper ikke.`,
     cta: 'Start den gratis uken',
     trialNote: 'Du velger abonnement i appen etter den gratis uken.',
     vat: 'Priser i euro, inkludert mva. Kan sies opp når som helst.',
@@ -137,7 +138,7 @@ export const no: SpanishPageContent = {
       { q: 'Kan jeg si opp?', a: 'Ja, når som helst på abonnementssiden din. Du beholder tilgangen til slutten av perioden du har betalt for, og du kan angre innen 14 dager etter første betaling og få alt tilbake.' },
       { q: 'Kan partneren min og jeg lære sammen?', a: 'Ja. Parabonnementet gir to personer med én betaling, hver med eget kurs og egen fremgang.' },
       { q: 'Må jeg installere noe?', a: 'Nei. Polyngual fungerer i nettleseren på mobilen, nettbrettet eller datamaskinen.' },
-      { q: 'Kan jeg ha bare tutoren?', a: 'Ja. Tutor-abonnementet er stemmetutoren alene, uten kurset og de lokale nyhetene. Start med den gratis uken din, og velg det så på abonnementssiden din. Du kan bytte til Essential når som helst.' },
+      { q: 'Kan jeg ha bare tutoren?', a: 'Ja. Tutor-abonnementet er videotutoren alene, uten kurset og de lokale nyhetene. Du får minutter hver måned og kan kjøpe flere når du vil. Start med den gratis uken din, og velg det så på abonnementssiden din. Du kan bytte til Essential når som helst.' },
     ],
   },
   final: {

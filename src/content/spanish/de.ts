@@ -102,8 +102,8 @@ export const de: SpanishPageContent = {
     tiers: {
       tutor: {
         name: 'Tutor',
-        tagline: 'Nur der KI-Gesprächstutor, zum Sprechenüben.',
-        perks: ['Der Sprach-Tutor mit Spanisch aus Spanien', 'Echte Situationen: Café, Markt, Arzt, Rathaus', 'Eine Korrektur nach der anderen und Wörter zum Üben nach jedem Gespräch', 'Ohne Kurs und Lokalnachrichten: jederzeit zu Essential wechseln'],
+        tagline: 'Nur der KI-Video-Tutor, zum Sprechenüben.',
+        perks: ['Der Video-Tutor mit Spanisch aus Spanien', 'Echte Situationen: Café, Markt, Arzt, Rathaus', 'Eine Korrektur nach der anderen und Wörter zum Üben nach jedem Gespräch', 'Ohne Kurs und Lokalnachrichten: jederzeit zu Essential wechseln'],
       },
       essential: {
         name: 'Essential',
@@ -116,7 +116,8 @@ export const de: SpanishPageContent = {
         perks: ['Zwei Personen, jede mit eigenem Kurs und Fortschritt', 'Jede mit eigenem Sprach-Tutor: bis zu 15 Minuten am Tag'],
       },
     },
-    tutorAllowance: (conversations, minutes) => `${conversations} Gespräche im Monat, je bis zu ${minutes} Minuten`,
+    tutorAllowance: (minutes, conversationMinutes) => `${minutes} Minuten im Monat mit dem Video-Tutor, in Gesprächen von ${conversationMinutes} Minuten`,
+    tutorPacks: (packs) => `Mehr Minuten, wann du willst: ${packs.map((pack) => `${pack.minutes} für ${pack.price}`).join(', ')}. Einmalzahlung, sie verfallen nicht.`,
     cta: 'Kostenlose Woche starten',
     trialNote: 'Dein Abo wählst du nach der kostenlosen Woche in der App.',
     vat: 'Preise in Euro, inklusive Mehrwertsteuer. Jederzeit kündbar.',
@@ -136,7 +137,7 @@ export const de: SpanishPageContent = {
       { q: 'Kann ich kündigen?', a: 'Ja, jederzeit auf deiner Abo-Seite. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums und kannst innerhalb von 14 Tagen nach deiner ersten Zahlung widerrufen und alles zurückbekommen.' },
       { q: 'Können mein Partner und ich zusammen lernen?', a: 'Ja. Mit dem Paar-Abo lernt ihr zu zweit mit einer Zahlung, jeder mit eigenem Kurs und Fortschritt.' },
       { q: 'Muss ich etwas installieren?', a: 'Nein. Polyngual läuft im Browser auf deinem Handy, Tablet oder Computer.' },
-      { q: 'Kann ich auch nur den Tutor haben?', a: 'Ja. Das Tutor-Abo ist der Sprach-Tutor allein, ohne Kurs und Lokalnachrichten. Starte mit deiner kostenlosen Woche und wähle es dann auf deiner Abo-Seite. Zu Essential wechseln kannst du jederzeit.' },
+      { q: 'Kann ich auch nur den Tutor haben?', a: 'Ja. Das Tutor-Abo ist der Video-Tutor allein, ohne Kurs und Lokalnachrichten. Du bekommst jeden Monat Minuten und kannst jederzeit mehr dazukaufen. Starte mit deiner kostenlosen Woche und wähle es dann auf deiner Abo-Seite. Zu Essential wechseln kannst du jederzeit.' },
     ],
   },
   final: {

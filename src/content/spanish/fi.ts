@@ -116,8 +116,8 @@ export const fi: SpanishPageContent = {
     tiers: {
       tutor: {
         name: 'Tutor',
-        tagline: 'Pelkkä tekoälykeskustelutuutori puhumisen harjoitteluun.',
-        perks: ['Espanjan espanjaa puhuva äänituutori', 'Todellisia tilanteita: kahvila, tori, lääkäri, kaupungintalo', 'Yksi korjaus kerrallaan ja harjoiteltavia sanoja jokaisen keskustelun jälkeen', 'Ei kurssia eikä paikallisuutisia: vaihda Essentialiin milloin tahansa'],
+        tagline: 'Pelkkä tekoälyvideotuutori puhumisen harjoitteluun.',
+        perks: ['Espanjan espanjaa puhuva videotuutori', 'Todellisia tilanteita: kahvila, tori, lääkäri, kaupungintalo', 'Yksi korjaus kerrallaan ja harjoiteltavia sanoja jokaisen keskustelun jälkeen', 'Ei kurssia eikä paikallisuutisia: vaihda Essentialiin milloin tahansa'],
       },
       essential: {
         name: 'Essential',
@@ -130,7 +130,8 @@ export const fi: SpanishPageContent = {
         perks: ['Kaksi oppijaa, kummallakin oma kurssi ja edistyminen', 'Kummallakin oma äänituutori: jopa 15 minuuttia päivässä'],
       },
     },
-    tutorAllowance: (conversations, minutes) => `${conversations} keskustelua kuukaudessa, kukin enintään ${minutes} minuuttia`,
+    tutorAllowance: (minutes, conversationMinutes) => `${minutes} minuuttia kuukaudessa videotuutorin kanssa, ${conversationMinutes} minuutin keskusteluina`,
+    tutorPacks: (packs) => `Lisää minuutteja silloin kun haluat: ${packs.map((pack) => `${pack.minutes} min: ${pack.price}`).join(', ')}. Kertamaksu, eivätkä minuutit vanhene.`,
     cta: 'Aloita ilmainen viikko',
     trialNote: 'Valitse tilauksesi sovelluksessa ilmaisen viikon jälkeen.',
     vat: 'Hinnat euroina, sisältävät arvonlisäveron. Voit perua milloin tahansa.',
@@ -150,7 +151,7 @@ export const fi: SpanishPageContent = {
       { q: 'Voinko perua?', a: 'Voit, milloin tahansa tilaussivultasi. Käyttöoikeus säilyy maksamasi jakson loppuun, ja voit perua 14 päivän kuluessa ensimmäisestä maksustasi ja saada koko summan takaisin.' },
       { q: 'Voimmeko opiskella yhdessä kumppanini kanssa?', a: 'Voitte. Pariskuntatilaus antaa kaksi oppijaa yhdellä maksulla, kummallekin oma kurssi ja edistyminen.' },
       { q: 'Tarvitseeko minun asentaa jotain?', a: 'Ei. Polyngual toimii selaimessa puhelimella, tabletilla tai tietokoneella.' },
-      { q: 'Voinko ottaa pelkän tuutorin?', a: 'Kyllä. Tutor-tilaus on pelkkä äänituutori ilman kurssia ja paikallisuutisia. Aloita ilmaisella viikollasi ja valitse se sitten tilaussivullasi. Voit vaihtaa Essentialiin milloin tahansa.' },
+      { q: 'Voinko ottaa pelkän tuutorin?', a: 'Kyllä. Tutor-tilaus on pelkkä videotuutori ilman kurssia ja paikallisuutisia. Saat minuutteja joka kuukausi ja voit ostaa lisää milloin haluat. Aloita ilmaisella viikollasi ja valitse se sitten tilaussivullasi. Voit vaihtaa Essentialiin milloin tahansa.' },
     ],
   },
   final: {
