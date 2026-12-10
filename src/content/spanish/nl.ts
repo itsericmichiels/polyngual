@@ -3,6 +3,8 @@ import type { SpanishPageContent } from './types';
 export const nl: SpanishPageContent = {
   lang: 'nl',
   htmlLang: 'nl',
+  // The app shows word meanings and hints in English until it has Dutch.
+  meaningsLang: 'en',
   meta: {
     title: 'Polyngual Spaans | Spreek Spaans in je leven aan de Costa del Sol',
     description:
@@ -56,7 +58,7 @@ export const nl: SpanishPageContent = {
     learningLabel: 'Aan het leren',
     reviewLabel: 'Herhalen',
     tapLabel: 'Tik op een woord',
-    tapMeaning: 'gemeentehuis',
+    tapMeaning: 'town hall',
     listen: 'Luisteren',
     readBy: 'Voorgelezen door een stem uit Spanje',
     questions: '3 vragen',
@@ -79,7 +81,7 @@ export const nl: SpanishPageContent = {
       { title: 'Hulp als je vastloopt', body: 'Kom je niet op een woord? Je krijgt een hint, en verbeteringen komen één voor één, zodat je blijft praten.' },
       { title: 'Bij elk abonnement', body: 'Tot 15 minuten per dag bij Essential en Stellen. Wil je alleen praten? Het Tutor-abonnement is de tutor los.' },
     ],
-    card: { role: 'je buurvrouw', you: 'Jij', hint: 'Hint', stall: 'kraam', memory: 'Teruggehaald van de vorige keer' },
+    card: { role: 'je buurvrouw', you: 'Jij', hint: 'Hint', stall: 'stall', memory: 'Teruggehaald van de vorige keer' },
     onlyLink: 'Wil je alleen de tutor? Bekijk het Tutor-abonnement',
   },
   steps: {

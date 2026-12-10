@@ -3,6 +3,8 @@ import type { SpanishPageContent } from './types';
 export const no: SpanishPageContent = {
   lang: 'no',
   htmlLang: 'nb',
+  // The app shows word meanings and hints in English until it has Norwegian.
+  meaningsLang: 'en',
   meta: {
     title: 'Polyngual Spansk | Snakk spansk i livet ditt på Costa del Sol',
     description:
@@ -56,7 +58,7 @@ export const no: SpanishPageContent = {
     learningLabel: 'Du lærer',
     reviewLabel: 'Repeter',
     tapLabel: 'Trykk på et ord',
-    tapMeaning: 'rådhus',
+    tapMeaning: 'town hall',
     listen: 'Lytt',
     readBy: 'Lest av en stemme fra Spania',
     questions: '3 spørsmål',
@@ -79,7 +81,7 @@ export const no: SpanishPageContent = {
       { title: 'Hjelp når du står fast', body: 'Finner du ikke ordet? Du får et hint, og rettelsene kommer én om gangen, så du fortsetter å snakke.' },
       { title: 'På alle abonnementer', body: 'Opptil 15 minutter om dagen med Essential og Par. Vil du bare snakke? Tutor-abonnementet er tutoren alene.' },
     ],
-    card: { role: 'naboen din', you: 'Du', hint: 'Hint', stall: 'bod', memory: 'Hentet fram fra sist' },
+    card: { role: 'naboen din', you: 'Du', hint: 'Hint', stall: 'stall', memory: 'Hentet fram fra sist' },
     onlyLink: 'Vil du bare ha tutoren? Se Tutor-abonnementet',
   },
   steps: {
