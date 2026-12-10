@@ -1,6 +1,13 @@
 import { strict as assert } from 'node:assert';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
+import { en } from '../content/spanish/en.ts';
+import { de } from '../content/spanish/de.ts';
+import { da } from '../content/spanish/da.ts';
+import { sv } from '../content/spanish/sv.ts';
+import { no } from '../content/spanish/no.ts';
+import { nl } from '../content/spanish/nl.ts';
+import { fi } from '../content/spanish/fi.ts';
 import { euro, monthsOf, perMonthCents, PRICES, savingPercent, SPANISH_LANGS, spanishAlternates, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN } from './spanish.ts';
 
 test('prices match the app: Tutor €9.99 (monthly only), Essential from €50, Couples from €80, no €100 plan', () => {
@@ -43,4 +50,18 @@ test('paths, hreflang and app links', () => {
 
 test('every language has its share card', () => {
   for (const lang of SPANISH_LANGS) assert.ok(existsSync(new URL(`../../public/og-spanish-${lang}.png`, import.meta.url)), lang);
+});
+
+test('the examples show meanings and hints in the language the app gives that visitor', () => {
+  // The app has no Dutch or Norwegian yet: those visitors see English meanings, so the page must not show theirs.
+  for (const t of [en, de, da, sv, no, nl, fi]) {
+    const appLang = new URL(spanishSignupHref(t.lang, 'hero')).searchParams.get('lang');
+    if (appLang === t.lang) {
+      assert.equal(t.meaningsLang, undefined, t.lang);
+      continue;
+    }
+    assert.equal(t.meaningsLang, appLang, t.lang);
+    assert.equal(t.news.tapMeaning, en.news.tapMeaning, t.lang);
+    assert.equal(t.tutor.card.stall, en.tutor.card.stall, t.lang);
+  }
 });

@@ -7,6 +7,11 @@ export type SpanishPageContent = {
   lang: SpanishLang;
   /** The <html lang> value. */
   htmlLang: string;
+  /**
+   * The language the app shows word meanings and the tutor's hints in, where it is not the page's own: the app has no
+   * Dutch or Norwegian yet, so those visitors get English, and the examples' tapMeaning and tutor.card.stall say so.
+   */
+  meaningsLang?: string;
   meta: { title: string; description: string };
   /** The header: the call to action, the in-page links (desktop) and the language list's label. */
   nav: { cta: string; languages: string; news: string; tutor: string; plans: string };
@@ -28,7 +33,7 @@ export type SpanishPageContent = {
     reviewLabel: string;
     /** "Tap any word", above the tapped word's meaning. */
     tapLabel: string;
-    /** "ayuntamiento" in this language. */
+    /** "ayuntamiento" as the app shows it to this visitor: in meaningsLang where that is set. */
     tapMeaning: string;
     listen: string;
     readBy: string;
@@ -49,7 +54,7 @@ export type SpanishPageContent = {
       you: string;
       /** "Hint" */
       hint: string;
-      /** "puesto" in this language. */
+      /** "puesto" as the tutor's hint gives it to this visitor: in meaningsLang where that is set. */
       stall: string;
       /** The strip of words the tutor brought back from earlier conversations. */
       memory: string;

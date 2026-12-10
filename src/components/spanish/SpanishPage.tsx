@@ -219,7 +219,7 @@ export function TutorChat({ t }: { t: SpanishPageContent }) {
           <Bulb />
           <strong>{t.tutor.card.hint}</strong>
           <span>
-            <span lang="es">{CHAT.word}</span> = {t.tutor.card.stall}
+            <span lang="es">{CHAT.word}</span> = <span lang={t.meaningsLang}>{t.tutor.card.stall}</span>
           </span>
         </li>
         <li className="s-bubble s-bubble-tutor">
@@ -362,7 +362,7 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                   <span className="s-tap-sep" aria-hidden>
                     →
                   </span>
-                  <span>{t.news.tapMeaning}</span>
+                  <span lang={t.meaningsLang}>{t.news.tapMeaning}</span>
                 </span>
                 <Speaker />
               </div>
