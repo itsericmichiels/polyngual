@@ -103,7 +103,7 @@ export const sv: SpanishPageContent = {
       tutor: {
         name: 'Tutor',
         tagline: 'Bara AI-videotutorn, för att öva på att prata.',
-        perks: ['Videotutorn på spanska från Spanien', 'Riktiga situationer: kaféet, marknaden, läkaren, stadshuset', 'En rättelse i taget och ord att öva på efter varje samtal', 'Utan kurs och lokala nyheter: byt till Essential när du vill'],
+        perks: ['Videotutorn på spanska från Spanien', 'Riktiga situationer: kaféet, marknaden, läkaren, kommunhuset', 'En rättelse i taget och ord att öva på efter varje samtal', 'Utan kurs och lokala nyheter: byt till Essential när du vill'],
       },
       essential: {
         name: 'Essential',
