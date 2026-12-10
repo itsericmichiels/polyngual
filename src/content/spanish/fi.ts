@@ -131,7 +131,7 @@ export const fi: SpanishPageContent = {
       },
     },
     tutorAllowance: (minutes, conversationMinutes) => `${minutes} minuuttia kuukaudessa videotuutorin kanssa, ${conversationMinutes} minuutin keskusteluina`,
-    tutorPacks: (packs) => `Lisää minuutteja silloin kun haluat: ${packs.map((pack) => `${pack.minutes} min: ${pack.price}`).join(', ')}. Kertamaksu, eivätkä minuutit vanhene.`,
+    tutorPacks: (packs) => `Lisää minuutteja silloin, kun haluat: ${packs.map((pack) => `${pack.minutes} min: ${pack.price}`).join(', ')}. Kertamaksu, eivätkä minuutit vanhene.`,
     cta: 'Aloita ilmainen viikko',
     trialNote: 'Valitse tilauksesi sovelluksessa ilmaisen viikon jälkeen.',
     vat: 'Hinnat euroina, sisältävät arvonlisäveron. Voit perua milloin tahansa.',
