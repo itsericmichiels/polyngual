@@ -1,8 +1,8 @@
 import type { Months, SpanishLang, Tier } from '@/lib/spanish';
 
-// The Spanish landing page's words, one file per language (en.ts is the original). The Spanish in the examples (the
-// news story, the tutor conversation) is the same in every language and lives in SpanishPage.tsx; these files hold
-// only what is said in the visitor's own language.
+// The Spanish landing page's words, one file per language (en.ts is the original). The Spanish in the examples is the
+// same in every language and lives in SpanishPage.tsx (the news story) and examples.ts (the tutor conversation); these
+// files hold only what is said in the visitor's own language.
 export type SpanishPageContent = {
   lang: SpanishLang;
   /** The <html lang> value. */

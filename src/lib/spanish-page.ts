@@ -19,7 +19,8 @@ export function spanishMetadata(t: SpanishPageContent): Metadata {
 /** The tutor's page. It shares the Spanish page's card for now (same paper and flag, the Spanish page's title). */
 export function tutorMetadata(lang: SpanishLang, htmlLang: string, t: TutorPageContent): Metadata {
   const url = tutorPath(lang);
-  const image = { url: `/og-spanish-${lang}.png`, width: 1200, height: 630, alt: t.hero.title };
+  // Its own card (scripts/spanish-tutor-share-images.mjs): the hero title beside the example chat with Lucía.
+  const image = { url: `/og-spanish-tutor-${lang}.png`, width: 1200, height: 630, alt: t.hero.title };
   return {
     title: t.meta.title,
     description: t.meta.description,

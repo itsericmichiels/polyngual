@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CHAT } from '@/content/spanish/examples';
 import type { SpanishPageContent } from '@/content/spanish/types';
 import type { TutorPageContent } from '@/content/spanish/tutor/types';
 import { euro, PRICES, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN, tutorPath } from '@/lib/spanish';
 import { RevealObserver } from '@/components/RevealObserver';
 import { spanishDisplay, spanishText } from '@/lib/spanish-fonts';
 import { SpanishCta } from './SpanishCta';
-import { Arrow, CHAT, Check, List, Points, RisingTitle, SpanishFooter, TutorChat } from './SpanishPage';
+import { Arrow, Check, List, Points, RisingTitle, SpanishFooter, TutorChat } from './SpanishPage';
 import '@/app/spanish.css';
 
 // The Polyngual Tutor's own landing page (polyngual.app/spanish/tutor and /spanish/<lang>/tutor; Eric, 2026-12-10): the

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CHAT } from '@/content/spanish/examples';
 import type { SpanishPageContent } from '@/content/spanish/types';
 import { CONTACT_EMAIL, SOCIAL_LINKS, SPANISH_YOUTUBE } from '@/lib/site';
 import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN, tutorPath, type SpanishLang, type Tier } from '@/lib/spanish';
@@ -74,15 +75,6 @@ const STORY = {
   tapped: 'ayuntamiento',
 };
 const TOWNS = ['Estepona', 'Marbella', 'Fuengirola', 'Torremolinos', 'Málaga', 'Nerja'];
-export const CHAT = {
-  name: 'Lucía',
-  role: 'Tu vecina',
-  opening: '¡Hola! ¿Fuiste al mercadillo el martes?',
-  reply: 'Sí. Compré fruta en un… eh…',
-  word: 'puesto',
-  recast: '¿En un puesto nuevo? ¡Qué bien! ¿Y cuánto costó?',
-  remembered: ['el martes', 'puesto', '¿cuánto…?'],
-};
 
 type Mark = 'learning' | 'review' | 'tapped';
 
