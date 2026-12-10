@@ -48,8 +48,9 @@ test('paths, hreflang and app links', () => {
   assert.equal(new URL(spanishSignupHref('nl', 'hero')).searchParams.get('lang'), 'en');
 });
 
-test('every language has its share card', () => {
+test('every language has its share cards (/spanish and the tutor page)', () => {
   for (const lang of SPANISH_LANGS) assert.ok(existsSync(new URL(`../../public/og-spanish-${lang}.png`, import.meta.url)), lang);
+  for (const lang of SPANISH_LANGS) assert.ok(existsSync(new URL(`../../public/og-spanish-tutor-${lang}.png`, import.meta.url)), `tutor ${lang}`);
 });
 
 test('the examples show meanings and hints in the language the app gives that visitor', () => {
