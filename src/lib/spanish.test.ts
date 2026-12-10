@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { en } from '../content/spanish/en.ts';
 import { de } from '../content/spanish/de.ts';
@@ -64,5 +64,11 @@ test('the examples show meanings and hints in the language the app gives that vi
     assert.equal(t.meaningsLang, appLang, t.lang);
     assert.equal(t.news.tapMeaning, en.news.tapMeaning, t.lang);
     assert.equal(t.tutor.card.stall, en.tutor.card.stall, t.lang);
+  }
+});
+
+test('the Finnish pages call the voice tutor one thing: puhetuutori, as the app does', () => {
+  for (const file of ['../content/spanish/fi.ts', '../content/spanish/tutor/fi.ts']) {
+    assert.doesNotMatch(readFileSync(new URL(file, import.meta.url), 'utf8'), /[Ää]änituutor/, file);
   }
 });
