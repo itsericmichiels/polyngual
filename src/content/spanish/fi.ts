@@ -122,12 +122,12 @@ export const fi: SpanishPageContent = {
       essential: {
         name: 'Essential',
         tagline: 'Koko kurssi, puhetuutori ja paikallisuutiset.',
-        perks: ['Koko espanjan kurssi', 'Äänituutori: jopa 15 minuuttia päivässä', 'Kaupunkisi uutiset joka aamu', 'Tarinat, sanasto ja edistymiskarttasi'],
+        perks: ['Koko espanjan kurssi', 'Puhetuutori: jopa 15 minuuttia päivässä', 'Kaupunkisi uutiset joka aamu', 'Tarinat, sanasto ja edistymiskarttasi'],
       },
       couple: {
         name: 'Pariskunta',
         tagline: 'Essential kahdelle yhdellä maksulla.',
-        perks: ['Kaksi oppijaa, kummallakin oma kurssi ja edistyminen', 'Kummallakin oma äänituutori: jopa 15 minuuttia päivässä'],
+        perks: ['Kaksi oppijaa, kummallakin oma kurssi ja edistyminen', 'Kummallakin oma puhetuutori: jopa 15 minuuttia päivässä'],
       },
     },
     tutorAllowance: (minutes, conversationMinutes) => `${minutes} minuuttia kuukaudessa videotuutorin kanssa, ${conversationMinutes} minuutin keskusteluina`,
