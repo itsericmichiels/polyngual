@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { LOCALES } from '@/content';
 import { PUBLISHED_EXAMS, examAlternates, examPath } from '@/lib/exams';
 import { siteUrl } from '@/lib/site';
-import { SPANISH_LANGS, spanishAlternates, spanishPath } from '@/lib/spanish';
+import { SPANISH_LANGS, spanishAlternates, spanishPath, tutorAlternates, tutorPath } from '@/lib/spanish';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
@@ -31,6 +31,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.9,
       alternates: { languages: absolute(spanishAlternates()) },
+    })),
+    // The tutor's own page (Eric, 2026-12-10), in the same languages.
+    ...SPANISH_LANGS.map((lang) => ({
+      url: `${base}${tutorPath(lang)}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+      alternates: { languages: absolute(tutorAlternates()) },
     })),
   ];
 }

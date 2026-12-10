@@ -23,10 +23,20 @@ export const spanishPath = (lang: SpanishLang) => (lang === 'en' ? '/spanish' : 
 
 export const isSpanishLang = (value: string): value is SpanishLang => (SPANISH_LANGS as readonly string[]).includes(value);
 
+/** The tutor's own page (Eric, 2026-12-10): /spanish/tutor in English, /spanish/<lang>/tutor for the others. */
+export const tutorPath = (lang: SpanishLang) => `${spanishPath(lang)}/tutor`;
+
 export function spanishAlternates(): Record<string, string> {
   return {
     ...Object.fromEntries(SPANISH_LANGS.map((lang) => [lang === 'no' ? 'nb' : lang, spanishPath(lang)])),
     'x-default': spanishPath('en'),
+  };
+}
+
+export function tutorAlternates(): Record<string, string> {
+  return {
+    ...Object.fromEntries(SPANISH_LANGS.map((lang) => [lang === 'no' ? 'nb' : lang, tutorPath(lang)])),
+    'x-default': tutorPath('en'),
   };
 }
 
