@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { SpanishPageContent } from '@/content/spanish/types';
 import { CONTACT_EMAIL, SOCIAL_LINKS, SPANISH_YOUTUBE } from '@/lib/site';
-import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN, type Tier } from '@/lib/spanish';
+import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN, tutorPath, type SpanishLang, type Tier } from '@/lib/spanish';
 import { RevealObserver } from '@/components/RevealObserver';
 import { spanishDisplay, spanishText } from '@/lib/spanish-fonts';
 import { SpanishCta } from './SpanishCta';
@@ -22,11 +22,11 @@ import '@/app/spanish.css';
 const TIERS: Tier[] = ['tutor', 'essential', 'couple'];
 const FEATURED: Tier = 'essential';
 
-const pad = (n: number) => String(n).padStart(2, '0');
+export const pad = (n: number) => String(n).padStart(2, '0');
 
 /** The hero title, word by word, each word rising out of its own mask. The delays shrink as the line goes on
  *  (an ease-out over 300ms), so the words arrive as one wave rather than a metronome. */
-function RisingTitle({ text }: { text: string }) {
+export function RisingTitle({ text }: { text: string }) {
   const words = text.split(/\s+/).filter(Boolean);
   const last = Math.max(words.length - 1, 1);
   return (
@@ -46,7 +46,7 @@ function RisingTitle({ text }: { text: string }) {
   );
 }
 
-function Check() {
+export function Check() {
   return (
     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden focusable="false" className="s-check">
       <path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -54,7 +54,7 @@ function Check() {
   );
 }
 
-function Shield() {
+export function Shield() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden focusable="false" className="s-shield">
       <path d="M12 2.5l7.5 2.8v5.9c0 4.7-3.2 8.8-7.5 10.3-4.3-1.5-7.5-5.6-7.5-10.3V5.3z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
@@ -74,7 +74,7 @@ const STORY = {
   tapped: 'ayuntamiento',
 };
 const TOWNS = ['Estepona', 'Marbella', 'Fuengirola', 'Torremolinos', 'Málaga', 'Nerja'];
-const CHAT = {
+export const CHAT = {
   name: 'Lucía',
   role: 'Tu vecina',
   opening: '¡Hola! ¿Fuiste al mercadillo el martes?',
@@ -122,7 +122,7 @@ function Speaker() {
   );
 }
 
-function Mic() {
+export function Mic() {
   return (
     <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden focusable="false">
       <rect x="7.2" y="2.5" width="5.6" height="9.5" rx="2.8" fill="currentColor" />
@@ -131,7 +131,7 @@ function Mic() {
   );
 }
 
-function Bulb() {
+export function Bulb() {
   return (
     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden focusable="false" className="s-bulb">
       <path d="M10 2.6a5.4 5.4 0 0 0-3.3 9.7c.6.5 1 1.1 1 1.9h4.6c0-.8.4-1.4 1-1.9A5.4 5.4 0 0 0 10 2.6z" fill="currentColor" />
@@ -140,7 +140,7 @@ function Bulb() {
   );
 }
 
-function Arrow() {
+export function Arrow() {
   return (
     <svg className="s-arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden focusable="false">
       <path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -149,7 +149,7 @@ function Arrow() {
 }
 
 /** A list with a hairline above each item: a quiet number (or none), a title and a line. */
-function List({ items, label, numbered = true }: { items: { title: string; body: string }[]; label: string; numbered?: boolean }) {
+export function List({ items, label, numbered = true }: { items: { title: string; body: string }[]; label: string; numbered?: boolean }) {
   return (
     <ol className={`s-list${numbered ? '' : ' s-list-plain'}`} aria-label={label} data-reveal>
       {items.map((item, i) => (
@@ -170,7 +170,7 @@ function List({ items, label, numbered = true }: { items: { title: string; body:
 }
 
 /** Numbered points (the 2027 reasons, the three steps): a hairline, a quiet number, a title and a line. */
-function Points({ items, label }: { items: { title: string; body: string }[]; label: string }) {
+export function Points({ items, label }: { items: { title: string; body: string }[]; label: string }) {
   return (
     <ol className="s-points" aria-label={label} data-reveal>
       {items.map((item, i) => (
@@ -183,6 +183,102 @@ function Points({ items, label }: { items: { title: string; body: string }[]; la
         </li>
       ))}
     </ol>
+  );
+}
+
+/** The example conversation with Lucía (the light card): on the Spanish page beside the tutor's points, on the tutor's
+ *  own page in its hero. */
+export function TutorChat({ t }: { t: SpanishPageContent }) {
+  return (
+    <figure className="s-chat" data-reveal>
+      <div className="s-chat-top">
+        <span className="s-avatar" aria-hidden>
+          L
+        </span>
+        <span className="s-chat-who">
+          <strong>{CHAT.name}</strong>
+          <small>
+            <span lang="es">{CHAT.role}</span> · {t.tutor.card.role}
+          </small>
+        </span>
+        <span className="s-chat-time" aria-hidden>
+          <span className="s-live" />
+          4:12
+        </span>
+      </div>
+      <ol className="s-chat-lines">
+        <li className="s-bubble s-bubble-tutor">
+          <span className="sr-only">{CHAT.name}: </span>
+          <span lang="es">{CHAT.opening}</span>
+        </li>
+        <li className="s-bubble s-bubble-you">
+          <span className="sr-only">{t.tutor.card.you}: </span>
+          <span lang="es">{CHAT.reply}</span>
+        </li>
+        <li className="s-hint">
+          <Bulb />
+          <strong>{t.tutor.card.hint}</strong>
+          <span>
+            <span lang="es">{CHAT.word}</span> = {t.tutor.card.stall}
+          </span>
+        </li>
+        <li className="s-bubble s-bubble-tutor">
+          <span className="sr-only">{CHAT.name}: </span>
+          <span lang="es">{CHAT.recast}</span>
+        </li>
+      </ol>
+      <div className="s-memory">
+        <p>{t.tutor.card.memory}</p>
+        <ul lang="es">
+          {CHAT.remembered.map((word) => (
+            <li key={word}>{word}</li>
+          ))}
+        </ul>
+      </div>
+      <figcaption className="s-chat-cap">{t.news.label}</figcaption>
+    </figure>
+  );
+}
+
+/** The footer: contact, the page in every language (`pathFor` gives each language's address), the legal pages. */
+export function SpanishFooter({ t, pathFor }: { t: SpanishPageContent; pathFor: (lang: SpanishLang) => string }) {
+  const { lang } = t;
+  return (
+    <footer className="s-footer shell">
+      <div className="s-footer-brand">
+        <Image src="/polyngual-wordmark-dark.png" alt="Polyngual" width={900} height={204} sizes="104px" className="s-footer-logo" />
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </div>
+      <nav aria-label={t.nav.languages}>
+        <ul className="s-footer-langs">
+          {SPANISH_LANGS.map((other) => (
+            <li key={other}>
+              <Link href={pathFor(other)} hrefLang={other === 'no' ? 'nb' : other} aria-current={other === lang ? 'page' : undefined}>
+                {SPANISH_LANG_NAMES[other]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <ul className="s-footer-links">
+        <li>
+          <Link href="/en/privacy">{t.footer.privacy}</Link>
+        </li>
+        <li>
+          <Link href="/en/terms">{t.footer.terms}</Link>
+        </li>
+        {SOCIAL_LINKS.map((social) => (
+          <li key={social.label}>
+            <a href={social.label === 'YouTube' ? SPANISH_YOUTUBE : social.href} rel="noopener">
+              {social.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="s-footer-fine">
+        © {new Date().getFullYear()} {t.footer.rights}
+      </p>
+    </footer>
   );
 }
 
@@ -316,58 +412,12 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                 <p className="s-lede">{t.tutor.body}</p>
               </div>
               <List items={t.tutor.points} label={t.tutor.title} numbered={false} />
-              <a href="#plan-tutor" className="s-textlink">
+              <a href={tutorPath(lang)} className="s-textlink">
                 {t.tutor.onlyLink}
                 <Arrow />
               </a>
             </div>
-            <figure className="s-chat" data-reveal>
-              <div className="s-chat-top">
-                <span className="s-avatar" aria-hidden>
-                  L
-                </span>
-                <span className="s-chat-who">
-                  <strong>{CHAT.name}</strong>
-                  <small>
-                    <span lang="es">{CHAT.role}</span> · {t.tutor.card.role}
-                  </small>
-                </span>
-                <span className="s-chat-time" aria-hidden>
-                  <span className="s-live" />
-                  4:12
-                </span>
-              </div>
-              <ol className="s-chat-lines">
-                <li className="s-bubble s-bubble-tutor">
-                  <span className="sr-only">{CHAT.name}: </span>
-                  <span lang="es">{CHAT.opening}</span>
-                </li>
-                <li className="s-bubble s-bubble-you">
-                  <span className="sr-only">{t.tutor.card.you}: </span>
-                  <span lang="es">{CHAT.reply}</span>
-                </li>
-                <li className="s-hint">
-                  <Bulb />
-                  <strong>{t.tutor.card.hint}</strong>
-                  <span>
-                    <span lang="es">{CHAT.word}</span> = {t.tutor.card.stall}
-                  </span>
-                </li>
-                <li className="s-bubble s-bubble-tutor">
-                  <span className="sr-only">{CHAT.name}: </span>
-                  <span lang="es">{CHAT.recast}</span>
-                </li>
-              </ol>
-              <div className="s-memory">
-                <p>{t.tutor.card.memory}</p>
-                <ul lang="es">
-                  {CHAT.remembered.map((word) => (
-                    <li key={word}>{word}</li>
-                  ))}
-                </ul>
-              </div>
-              <figcaption className="s-chat-cap">{t.news.label}</figcaption>
-            </figure>
+            <TutorChat t={t} />
           </div>
         </section>
 
@@ -506,41 +556,7 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
         </section>
       </main>
 
-      <footer className="s-footer shell">
-        <div className="s-footer-brand">
-          <Image src="/polyngual-wordmark-dark.png" alt="Polyngual" width={900} height={204} sizes="104px" className="s-footer-logo" />
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-        </div>
-        <nav aria-label={t.nav.languages}>
-          <ul className="s-footer-langs">
-            {SPANISH_LANGS.map((other) => (
-              <li key={other}>
-                <Link href={spanishPath(other)} hrefLang={other === 'no' ? 'nb' : other} aria-current={other === lang ? 'page' : undefined}>
-                  {SPANISH_LANG_NAMES[other]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <ul className="s-footer-links">
-          <li>
-            <Link href="/en/privacy">{t.footer.privacy}</Link>
-          </li>
-          <li>
-            <Link href="/en/terms">{t.footer.terms}</Link>
-          </li>
-          {SOCIAL_LINKS.map((social) => (
-            <li key={social.label}>
-              <a href={social.label === 'YouTube' ? SPANISH_YOUTUBE : social.href} rel="noopener">
-                {social.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="s-footer-fine">
-          © {new Date().getFullYear()} {t.footer.rights}
-        </p>
-      </footer>
+      <SpanishFooter t={t} pathFor={spanishPath} />
     </div>
   );
 }
