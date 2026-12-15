@@ -6,6 +6,8 @@ import { spanishMetadata } from '@/lib/spanish-page';
 const t = getSpanishContent('en');
 
 export const metadata = spanishMetadata(t);
+// Re-rendered hourly, so the New Year price (lib/spanish.ts NEW_YEAR_OFFER) comes off by itself when it ends.
+export const revalidate = 3600;
 
 export default function SpanishEnglishPage() {
   return <SpanishPage t={t} />;

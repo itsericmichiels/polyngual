@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CHAT } from '@/content/spanish/examples';
 import type { SpanishPageContent } from '@/content/spanish/types';
 import { CONTACT_EMAIL, SOCIAL_LINKS, SPANISH_YOUTUBE } from '@/lib/site';
-import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN, tutorPath, type SpanishLang, type Tier } from '@/lib/spanish';
+import { SPANISH_LANGS, SPANISH_LANG_NAMES, euro, monthsOf, NEW_YEAR_OFFER, newYearOfferOn, offerCents, perMonthCents, PRICES, savingPercent, spanishPath, spanishSignupHref, TUTOR_PACKS, TUTOR_PLAN, tutorPath, type SpanishLang, type Tier } from '@/lib/spanish';
 import { RevealObserver } from '@/components/RevealObserver';
 import { spanishDisplay, spanishText } from '@/lib/spanish-fonts';
 import { SpanishCta } from './SpanishCta';
@@ -278,6 +278,8 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
   const { lang } = t;
   const href = (placement: string) => spanishSignupHref(lang, placement);
   const markTitles = { learning: t.news.learningLabel, review: t.news.reviewLabel, tapped: t.news.tapLabel };
+  // The New Year price (lib/spanish.ts): read when the page renders, and the routes revalidate hourly.
+  const offerOn = newYearOfferOn();
 
   return (
     <div className={`s-page ${spanishDisplay.variable} ${spanishText.variable}`}>
@@ -311,6 +313,12 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
             <SpanishCta href={href('hero')} label={t.hero.cta} lang={lang} placement="hero" className="btn s-btn" arrow />
             <p className="s-hero-note">{t.hero.note}</p>
           </div>
+          {offerOn ? (
+            <a href="#offer" className="s-offer-pill">
+              <span className="s-offer-dot" aria-hidden />
+              {t.offer.pill(NEW_YEAR_OFFER.percentOff)}
+            </a>
+          ) : null}
           <aside className="s-hero-guarantee" aria-label={t.guarantee.title}>
             <Shield />
             <p>
@@ -451,6 +459,22 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
             <h2 id="plans-title">{t.pricing.title}</h2>
             <p className="s-lede">{t.pricing.intro}</p>
           </div>
+          {offerOn ? (
+            <div className="s-offer" id="offer" data-reveal>
+              <div className="s-offer-text">
+                <p className="s-offer-badge">{t.offer.badge}</p>
+                <h3 className="s-offer-title">{t.offer.title(NEW_YEAR_OFFER.percentOff)}</h3>
+                <p className="s-offer-body">
+                  {t.offer.body(euro(offerCents(PRICES.essential[1] ?? 0), lang), euro(offerCents(PRICES.couple[1] ?? 0), lang), NEW_YEAR_OFFER.places)}
+                </p>
+              </div>
+              <p className="s-offer-code">
+                <span>{t.offer.codeLabel}</span>
+                <strong>{NEW_YEAR_OFFER.code}</strong>
+              </p>
+              <p className="s-offer-terms">{t.offer.terms(NEW_YEAR_OFFER.places)}</p>
+            </div>
+          ) : null}
           <ul className="s-plans" data-reveal>
             {TIERS.map((tier) => {
               const text = t.pricing.tiers[tier];
@@ -466,6 +490,9 @@ export function SpanishPage({ t }: { t: SpanishPageContent }) {
                   <p className="s-plan-price">
                     <strong>{euro(PRICES[tier][1] ?? 0, lang)}</strong> <span>{t.pricing.perMonth}</span>
                   </p>
+                  {offerOn && NEW_YEAR_OFFER.tiers.includes(tier) ? (
+                    <p className="s-plan-offer">{t.offer.card(euro(offerCents(PRICES[tier][1] ?? 0), lang), NEW_YEAR_OFFER.code)}</p>
+                  ) : null}
                   {/* The Tutor plan is monthly only: its allowance and the minute packs take the place of the longer lengths. */}
                   {tier === 'tutor' ? (
                     <div className="s-plan-allowance">

@@ -122,6 +122,17 @@ export const de: SpanishPageContent = {
     trialNote: 'Dein Abo wählst du nach der kostenlosen Woche in der App.',
     vat: 'Preise in Euro, inklusive Mehrwertsteuer. Jederzeit kündbar.',
   },
+  offer: {
+    pill: (percent) => `Neujahrspreis: ${percent} % Rabatt, solange du dabei bleibst, bis 31. Januar`,
+    badge: 'Neujahrspreis',
+    title: (percent) => `${percent} % Rabatt, solange du dabei bleibst.`,
+    body: (essential, couple, places) =>
+      `Essential für ${essential} pro Monat und Paare für ${couple}, nicht nur im ersten Monat, sondern solange dein Abo läuft. Wähle dein Abo bis zum 31. Januar (gern schon in deiner kostenlosen Woche) und gib den Code beim Bezahlen ein. Nur für die ersten ${places} Personen.`,
+    codeLabel: 'Code',
+    card: (price, code) => `${price} pro Monat mit ${code}`,
+    terms: (places) =>
+      `Neujahrspreis: für Essential und Paare, für neue Mitglieder. Endet am 31. Januar 2027 um 23:59 Uhr oder früher, sobald ${places} Personen ihn genutzt haben. Der Rabatt bleibt, solange dein Abo läuft.`,
+  },
   guarantee: {
     title: 'Unsere 90-Tage-Garantie',
     body: 'In 90 Tagen kommst du auf dem Markt, beim Arzt und mit deinen Nachbarn auf Spanisch zurecht. Übe an mindestens 60 deiner ersten 90 bezahlten Tage je 10 Minuten und mach dann unseren Test: Bestehst du ihn nicht, sind die nächsten 90 Tage kostenlos.',

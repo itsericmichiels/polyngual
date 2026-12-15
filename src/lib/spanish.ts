@@ -64,6 +64,25 @@ export const TUTOR_PACKS = [
   { minutes: 30, cents: 1699 },
 ] as const;
 
+/** The New Year price (Eric, 2026-12-15; he did not want it called a founding-member price): 40% off Essential and
+ *  Couples for as long as the plan stays active, with the code HOLA2027, for the first 50 people, until 31 January 2027
+ *  at 23:59 in Madrid. It mirrors the live Stripe coupon NEWYEAR2027 (percent_off 40, duration forever,
+ *  max_redemptions 50, redeem_by 2027-01-31T22:59:59Z, on the Essential and Couples products) and its promotion code
+ *  HOLA2027 (first-time buyers only): change both together. The page shows it only while `newYearOfferOn()`; its routes
+ *  revalidate hourly, so it comes off by itself when it ends. */
+export const NEW_YEAR_OFFER = {
+  code: 'HOLA2027',
+  percentOff: 40,
+  places: 50,
+  endsAt: '2027-01-31T22:59:59Z',
+  tiers: ['essential', 'couple'] as readonly Tier[],
+} as const;
+
+export const newYearOfferOn = (now: Date = new Date()) => now.getTime() <= Date.parse(NEW_YEAR_OFFER.endsAt);
+
+/** A price with the New Year discount, in euro cents, as Stripe charges it (rounded to the cent). */
+export const offerCents = (cents: number) => Math.round((cents * (100 - NEW_YEAR_OFFER.percentOff)) / 100);
+
 export const monthsOf = (tier: Tier) => (Object.keys(PRICES[tier]).map(Number) as Months[]).sort((a, b) => a - b);
 export const perMonthCents = (tier: Tier, months: Months) => Math.round((PRICES[tier][months] ?? 0) / months);
 /** The saving against the monthly price over as many months, in whole percent, rounded down so it is never

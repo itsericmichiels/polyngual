@@ -6,6 +6,8 @@ import { spanishMetadata } from '@/lib/spanish-page';
 
 // polyngual.app/spanish/<lang>: Polyngual Spanish in German, Danish, Swedish, Norwegian or Dutch.
 export const dynamicParams = false;
+// Re-rendered hourly, so the New Year price (lib/spanish.ts NEW_YEAR_OFFER) comes off by itself when it ends.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return SPANISH_LANGS.filter((lang) => lang !== 'en').map((lang) => ({ lang }));

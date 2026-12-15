@@ -134,6 +134,17 @@ export const en: SpanishPageContent = {
     trialNote: 'Choose your plan inside the app after your free week.',
     vat: 'Prices in euros, VAT included. Cancel at any time.',
   },
+  offer: {
+    pill: (percent) => `New Year price: ${percent}% off for as long as you stay, until 31 January`,
+    badge: 'New Year price',
+    title: (percent) => `${percent}% off, for as long as you stay.`,
+    body: (essential, couple, places) =>
+      `Essential for ${essential} a month and Couples for ${couple}, not just for the first month but for as long as your plan stays active. Choose your plan by 31 January (during your free week is fine) and enter the code at checkout. Only for the first ${places} people.`,
+    codeLabel: 'Code',
+    card: (price, code) => `${price} a month with ${code}`,
+    terms: (places) =>
+      `New Year price: on Essential and Couples, for new members. Ends on 31 January 2027 at 23:59, or sooner once ${places} people have used it. The discount stays for as long as your plan stays active.`,
+  },
   guarantee: {
     title: 'Our 90-day guarantee',
     body: 'In 90 days you’ll handle the market, the doctor and your neighbours in Spanish. Practise 10 minutes on at least 60 of your first 90 paid days, then take our test: if you don’t pass, your next 90 days are free.',

@@ -122,6 +122,17 @@ export const da: SpanishPageContent = {
     trialNote: 'Du vælger dit abonnement i appen efter din gratis uge.',
     vat: 'Priser i euro, inklusive moms. Kan opsiges når som helst.',
   },
+  offer: {
+    pill: (percent) => `Nytårspris: ${percent} % rabat, så længe du bliver, til 31. januar`,
+    badge: 'Nytårspris',
+    title: (percent) => `${percent} % rabat, så længe du bliver.`,
+    body: (essential, couple, places) =>
+      `Essential for ${essential} om måneden og Par for ${couple}, ikke kun den første måned, men så længe dit abonnement er aktivt. Vælg dit abonnement senest 31. januar (gerne i din gratis uge), og indtast koden ved betalingen. Kun for de første ${places} personer.`,
+    codeLabel: 'Kode',
+    card: (price, code) => `${price} om måneden med ${code}`,
+    terms: (places) =>
+      `Nytårspris: på Essential og Par, for nye medlemmer. Slutter 31. januar 2027 kl. 23.59 eller før, når ${places} personer har brugt den. Rabatten gælder, så længe dit abonnement er aktivt.`,
+  },
   guarantee: {
     title: 'Vores 90-dages garanti',
     body: 'Om 90 dage klarer du markedet, lægen og naboerne på spansk. Øv dig 10 minutter på mindst 60 af dine første 90 betalte dage, og tag så vores test: Består du den ikke, er de næste 90 dage gratis.',
