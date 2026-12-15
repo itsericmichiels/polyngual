@@ -136,6 +136,17 @@ export const fi: SpanishPageContent = {
     trialNote: 'Valitse tilauksesi sovelluksessa ilmaisen viikon jälkeen.',
     vat: 'Hinnat euroina, sisältävät arvonlisäveron. Voit perua milloin tahansa.',
   },
+  offer: {
+    pill: (percent) => `Uudenvuoden hinta: ${percent} % alennus niin kauan kuin jatkat, 31.1. asti`,
+    badge: 'Uudenvuoden hinta',
+    title: (percent) => `${percent} % alennus niin kauan kuin jatkat.`,
+    body: (essential, couple, places) =>
+      `Essential ${essential} kuukaudessa ja Pariskunta ${couple}, ei vain ensimmäisenä kuukautena vaan niin kauan kuin tilauksesi on voimassa. Valitse tilauksesi viimeistään 31. tammikuuta (vaikka jo ilmaisen viikkosi aikana) ja syötä koodi maksaessasi. Vain ${places} ensimmäiselle.`,
+    codeLabel: 'Koodi',
+    card: (price, code) => `${price} kuukaudessa koodilla ${code}`,
+    terms: (places) =>
+      `Uudenvuoden hinta: Essential- ja Pariskunta-tilauksiin, uusille jäsenille. Päättyy 31.1.2027 klo 23.59 tai aiemmin, kun ${places} henkilöä on käyttänyt sen. Alennus pysyy niin kauan kuin tilauksesi on voimassa.`,
+  },
   guarantee: {
     title: '90 päivän takuumme',
     body: '90 päivässä pärjäät espanjaksi torilla, lääkärissä ja naapuriesi kanssa. Harjoittele 10 minuuttia vähintään 60:nä ensimmäisestä 90 maksetusta päivästäsi ja tee sitten testimme: jos et läpäise sitä, seuraavat 90 päivää ovat ilmaisia.',

@@ -84,6 +84,21 @@ export type SpanishPageContent = {
     trialNote: string;
     vat: string;
   };
+  /**
+   * The New Year price (NEW_YEAR_OFFER in lib/spanish.ts), shown until it ends: a line in the hero, a panel above the
+   * plans and the discounted monthly price on the Essential and Couples cards. Prices come formatted.
+   */
+  offer: {
+    /** The hero's line, a link down to the panel. */
+    pill: (percent: number) => string;
+    badge: string;
+    title: (percent: number) => string;
+    body: (essential: string, couple: string, places: number) => string;
+    codeLabel: string;
+    /** Under the price on Essential and Couples: "€30 a month with HOLA2027". */
+    card: (price: string, code: string) => string;
+    terms: (places: number) => string;
+  };
   /** The 90-day guarantee, in the app's exact conditions; `plans` says which plans carry it (not the Tutor plan). */
   guarantee: { title: string; body: string; plans: string };
   /** Shown where the app does not speak the page's language yet. */

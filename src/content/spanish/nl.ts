@@ -124,6 +124,17 @@ export const nl: SpanishPageContent = {
     trialNote: 'Je kiest je abonnement in de app na je gratis week.',
     vat: 'Prijzen in euro, inclusief btw. Altijd opzegbaar.',
   },
+  offer: {
+    pill: (percent) => `Nieuwjaarsprijs: ${percent}% korting zolang je blijft, tot 31 januari`,
+    badge: 'Nieuwjaarsprijs',
+    title: (percent) => `${percent}% korting, zolang je blijft.`,
+    body: (essential, couple, places) =>
+      `Essential voor ${essential} per maand en Stellen voor ${couple}, niet alleen de eerste maand, maar zolang je abonnement loopt. Kies je abonnement uiterlijk 31 januari (gerust al in je gratis week) en vul de code in bij het afrekenen. Alleen voor de eerste ${places} mensen.`,
+    codeLabel: 'Code',
+    card: (price, code) => `${price} per maand met ${code}`,
+    terms: (places) =>
+      `Nieuwjaarsprijs: op Essential en Stellen, voor nieuwe leden. Eindigt op 31 januari 2027 om 23.59 uur, of eerder zodra ${places} mensen hem hebben gebruikt. De korting blijft zolang je abonnement loopt.`,
+  },
   guarantee: {
     title: 'Onze 90-dagengarantie',
     body: 'Binnen 90 dagen red je je in het Spaans op de markt, bij de dokter en met je buren. Oefen 10 minuten op minstens 60 van je eerste 90 betaalde dagen en doe dan onze test: haal je hem niet, dan zijn je volgende 90 dagen gratis.',
