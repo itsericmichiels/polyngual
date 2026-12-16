@@ -4,15 +4,15 @@ export const de: SpanishPageContent = {
   lang: 'de',
   htmlLang: 'de',
   meta: {
-    title: 'Polyngual Spanisch | Spanisch für dein Leben an der Costa del Sol',
+    title: 'Polyngual Spanisch | Spanisch für dein Leben in Spanien',
     description:
-      'Spanisch aus Spanien für alle, die an der Costa del Sol leben: ein Kurs rund um Markt, Arzt und Rathaus, ein KI-Sprach-Tutor und jeden Morgen die Nachrichten aus deinem Ort. 7 Tage kostenlos.',
+      'Spanisch aus Spanien für alle, die in Spanien leben, von der Costa del Sol bis Madrid, Barcelona, Sevilla und Valencia: ein Kurs rund um Markt, Arzt und Rathaus, ein KI-Sprach-Tutor und jeden Morgen Lokalnachrichten. 7 Tage kostenlos.',
   },
   nav: { cta: 'Kostenlos starten', languages: 'Sprache', news: 'Nachrichten', tutor: 'Tutor', plans: 'Preise' },
   hero: {
-    eyebrow: 'Spanisch aus Spanien, gemacht für die Costa del Sol',
+    eyebrow: 'Spanisch aus Spanien, für alle, die hier leben',
     title: 'Du lebst in Spanien. Jetzt leb es auf Spanisch.',
-    sub: 'Jeden Morgen die Nachrichten aus deinem Ort, auf deinem Niveau. Ein Tutor, mit dem du jederzeit sprechen kannst und der sich merkt, was du falsch gemacht hast. Und ein Kurs rund um dein Leben hier.',
+    sub: 'Jeden Morgen Lokalnachrichten, auf deinem Niveau. Ein Tutor, mit dem du jederzeit sprechen kannst und der sich merkt, was du falsch gemacht hast. Und ein Kurs rund um dein Leben hier.',
     cta: 'Kostenlose Woche starten',
     note: '7 Tage kostenlos. Keine Karte nötig.',
   },
@@ -31,7 +31,7 @@ export const de: SpanishPageContent = {
       },
       {
         title: 'Auf Spanisch ist alles leichter',
-        body: 'Das Rathaus, dein Handwerker, die Apotheke, die Leute nebenan. Das Leben an der Küste öffnet sich, wenn du mit ihm sprechen kannst.',
+        body: 'Das Rathaus, dein Handwerker, die Apotheke, die Leute nebenan. Das Leben in Spanien öffnet sich, wenn du mit ihm sprechen kannst.',
       },
     ],
   },
@@ -49,7 +49,7 @@ export const de: SpanishPageContent = {
   news: {
     eyebrow: 'Jeden Morgen',
     title: 'Die Nachrichten aus deinem Ort, auf deinem Niveau.',
-    body: 'Jeden Morgen macht Polyngual aus dem, was an der Küste passiert, kurzes Spanisch, das du lesen kannst, mit deinen eigenen Wörtern markiert. Du liest über deine eigene Straße, nicht über Fremde aus dem Lehrbuch.',
+    body: 'Jeden Morgen macht Polyngual aus dem, was bei dir vor Ort passiert, kurzes Spanisch, das du lesen kannst, mit deinen eigenen Wörtern markiert. Du liest über deine eigene Straße, nicht über Fremde aus dem Lehrbuch.',
     label: 'Beispiel',
     today: 'Heute',
     towns: 'Orte',
@@ -62,7 +62,7 @@ export const de: SpanishPageContent = {
     questions: '3 Fragen',
     talk: 'Darüber sprechen',
     points: [
-      { title: 'Jeden Morgen neu', body: 'Aus den Rathäusern von Estepona, Marbella, Fuengirola, Torremolinos, Málaga und Nerja, in unseren eigenen Worten, mit Link zum Original.' },
+      { title: 'Jeden Morgen neu', body: 'Aus den Rathäusern von Barcelona, Valencia, Sevilla, Málaga, Marbella und weiteren Orten, in unseren eigenen Worten, mit Link zum Original. Dein Ort fehlt noch? Sag es uns bei der Anmeldung.' },
       { title: 'Auf deinem Niveau geschrieben', body: 'Kurze Sätze im Spanisch aus Spanien, mit den Wörtern aus deinem Kurs.' },
       { title: 'Vorgelesen', body: 'Eine Stimme aus Spanien liest jede Nachricht vor, und jedes Wort leuchtet auf, während es gesprochen wird. Mach es langsamer, wann immer du willst.' },
       { title: 'Deine Wörter, markiert', body: 'Die Wörter, die du gerade lernst, in Gelb, die zum Wiederholen in Rosa. Tippe auf ein unterstrichenes Wort, um es in deiner Sprache zu sehen und zu hören.' },
@@ -142,7 +142,7 @@ export const de: SpanishPageContent = {
     title: 'Fragen',
     items: [
       { q: 'Ich bin absoluter Anfänger. Ist das etwas für mich?', a: 'Ja. Der Kurs beginnt bei deinen allerersten Wörtern. Wenn du die Grundlagen schon kannst, bringt dich ein kurzer Test weiter nach vorne.' },
-      { q: 'Ist es Spanisch aus Spanien oder aus Lateinamerika?', a: 'Aus Spanien, mit andalusischer Note: das Spanisch, das du jeden Tag an der Costa del Sol hörst.' },
+      { q: 'Ist es Spanisch aus Spanien oder aus Lateinamerika?', a: 'Aus Spanien: vosotros, die Alltagswörter Spaniens und Stimmen aus Spanien. Dazu trainierst du dein Ohr für den andalusischen Akzent im Süden.' },
       { q: 'Gibt es einen echten Lehrer?', a: 'Nein, der Sprach-Tutor ist eine KI. Deshalb ist er immer da, wenn du Zeit hast, bei Tag und bei Nacht.' },
       { q: 'Wie funktioniert die kostenlose Woche?', a: 'Du bekommst 7 Tage lang alles, ohne Karte. Ein Abo wählst du nur, wenn du weitermachen willst.' },
       { q: 'Kann ich kündigen?', a: 'Ja, jederzeit auf deiner Abo-Seite. Du behältst den Zugang bis zum Ende des bezahlten Zeitraums und kannst innerhalb von 14 Tagen nach deiner ersten Zahlung widerrufen und alles zurückbekommen.' },

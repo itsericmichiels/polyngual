@@ -6,15 +6,15 @@ export const no: SpanishPageContent = {
   // The app shows word meanings and hints in English until it has Norwegian.
   meaningsLang: 'en',
   meta: {
-    title: 'Polyngual Spansk | Snakk spansk i livet ditt på Costa del Sol',
+    title: 'Polyngual Spansk | Snakk spansk i livet ditt i Spania',
     description:
-      'Spansk fra Spania for deg som bor på Costa del Sol: et kurs om markedet, legen og rådhuset, en AI-stemmetutor og nyhetene fra stedet ditt hver morgen. 7 dager gratis.',
+      'Spansk fra Spania for deg som bor i Spania, fra Costa del Sol til Madrid, Barcelona, Sevilla og Valencia: et kurs om markedet, legen og rådhuset, en AI-stemmetutor og lokale nyheter hver morgen. 7 dager gratis.',
   },
   nav: { cta: 'Start gratis', languages: 'Språk', news: 'Nyheter', tutor: 'Tutor', plans: 'Priser' },
   hero: {
-    eyebrow: 'Spansk fra Spania, laget for Costa del Sol',
+    eyebrow: 'Spansk fra Spania, for alle som bor her',
     title: 'Du bor i Spania. Lev det nå på spansk.',
-    sub: 'Nyhetene fra ditt eget sted hver morgen, på ditt nivå. En tutor du kan snakke med når som helst, som husker hva du tok feil av. Og et kurs bygget rundt livet ditt her.',
+    sub: 'Lokale nyheter hver morgen, på ditt nivå. En tutor du kan snakke med når som helst, som husker hva du tok feil av. Og et kurs bygget rundt livet ditt her.',
     cta: 'Start den gratis uken',
     note: '7 dager gratis. Ingen kort.',
   },
@@ -33,7 +33,7 @@ export const no: SpanishPageContent = {
       },
       {
         title: 'Alt er lettere på spansk',
-        body: 'Rådhuset, håndverkeren, apoteket, folkene ved siden av. Livet på kysten åpner seg når du kan snakke med det.',
+        body: 'Rådhuset, håndverkeren, apoteket, folkene ved siden av. Livet i Spania åpner seg når du kan snakke med det.',
       },
     ],
   },
@@ -51,7 +51,7 @@ export const no: SpanishPageContent = {
   news: {
     eyebrow: 'Hver morgen',
     title: 'Nyhetene fra stedet ditt, på ditt nivå.',
-    body: 'Hver morgen gjør Polyngual det som skjer på kysten om til kort spansk du kan lese, med dine egne ord markert. Du leser om din egen gate, ikke om fremmede i en lærebok.',
+    body: 'Hver morgen gjør Polyngual det som skjer der du bor, om til kort spansk du kan lese, med dine egne ord markert. Du leser om din egen gate, ikke om fremmede i en lærebok.',
     label: 'Eksempel',
     today: 'I dag',
     towns: 'Steder',
@@ -64,7 +64,7 @@ export const no: SpanishPageContent = {
     questions: '3 spørsmål',
     talk: 'Snakk om det',
     points: [
-      { title: 'Nytt hver morgen', body: 'Fra rådhusene i Estepona, Marbella, Fuengirola, Torremolinos, Málaga og Nerja, med våre egne ord og en lenke til originalen.' },
+      { title: 'Nytt hver morgen', body: 'Fra rådhusene i Barcelona, Valencia, Sevilla, Málaga, Marbella og flere, med våre egne ord og en lenke til originalen. Mangler stedet ditt? Si fra når du registrerer deg.' },
       { title: 'Skrevet på ditt nivå', body: 'Korte setninger på spansk fra Spania, med ordene fra kurset ditt.' },
       { title: 'Lest høyt', body: 'En stemme fra Spania leser hver nyhet, og hvert ord lyser opp mens det blir sagt. Sett ned farten når du trenger det.' },
       { title: 'Dine ord, markert', body: 'Ordene du lærer i gult, de du skal repetere i rosa. Trykk på et understreket ord for å se hva det betyr og høre det.' },
@@ -145,7 +145,7 @@ export const no: SpanishPageContent = {
     title: 'Spørsmål',
     items: [
       { q: 'Jeg er helt nybegynner. Passer dette for meg?', a: 'Ja. Kurset starter fra de aller første ordene dine. Kan du allerede det grunnleggende, plasserer en kort test deg lenger fram.' },
-      { q: 'Er det spansk fra Spania eller fra Latin-Amerika?', a: 'Fra Spania, med et andalusisk preg: den spansken du hører hver dag på Costa del Sol.' },
+      { q: 'Er det spansk fra Spania eller fra Latin-Amerika?', a: 'Fra Spania: vosotros, Spanias hverdagsord og stemmer fra Spania. I tillegg trener du øret på den andalusiske aksenten i sør.' },
       { q: 'Finnes det en ekte lærer?', a: 'Nei, stemmetutoren er AI. Derfor er den der når du er, dag og natt.' },
       { q: 'Hvordan fungerer den gratis uken?', a: 'Du får 7 dager med alt, uten kort. Velg et abonnement bare hvis du vil fortsette.' },
       { q: 'Kan jeg si opp?', a: 'Ja, når som helst på abonnementssiden din. Du beholder tilgangen til slutten av perioden du har betalt for, og du kan angre innen 14 dager etter første betaling og få alt tilbake.' },

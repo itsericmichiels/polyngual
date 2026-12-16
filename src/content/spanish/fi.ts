@@ -6,15 +6,15 @@ export const fi: SpanishPageContent = {
   lang: 'fi',
   htmlLang: 'fi',
   meta: {
-    title: 'Polyngual espanja | Puhu espanjaa arjessasi Aurinkorannikolla',
+    title: 'Polyngual espanja | Puhu espanjaa arjessasi Espanjassa',
     description:
-      'Espanjan espanjaa Aurinkorannikolla asuville: kurssi, joka rakentuu torin, lääkärin ja kaupungintalon ympärille, tekoälypuhetuutori ja oman kaupunkisi uutiset joka aamu. 7 päivää ilmaiseksi.',
+      'Espanjan espanjaa Espanjassa asuville, Aurinkorannikolta Madridiin, Barcelonaan, Sevillaan ja Valenciaan: kurssi, joka rakentuu torin, lääkärin ja kaupungintalon ympärille, tekoälypuhetuutori ja paikallisuutiset joka aamu. 7 päivää ilmaiseksi.',
   },
   nav: { cta: 'Aloita ilmaiseksi', languages: 'Kieli', news: 'Uutiset', tutor: 'Tuutori', plans: 'Hinnat' },
   hero: {
-    eyebrow: 'Espanjan espanjaa, tehty Aurinkorannikolle',
+    eyebrow: 'Espanjan espanjaa, kaikille täällä asuville',
     title: 'Asut Espanjassa. Elä nyt espanjaksi.',
-    sub: 'Oman kaupunkisi uutiset joka aamu, omalla tasollasi. Tuutori, jonka kanssa voit puhua milloin vain ja joka muistaa, missä erehdyit. Ja kurssi, joka on rakennettu elämäsi ympärille täällä.',
+    sub: 'Paikallisuutiset joka aamu, omalla tasollasi. Tuutori, jonka kanssa voit puhua milloin vain ja joka muistaa, missä erehdyit. Ja kurssi, joka on rakennettu elämäsi ympärille täällä.',
     cta: 'Aloita ilmainen viikko',
     note: '7 päivää ilmaiseksi. Korttia ei tarvita.',
   },
@@ -33,7 +33,7 @@ export const fi: SpanishPageContent = {
       },
       {
         title: 'Kaikki on helpompaa espanjaksi',
-        body: 'Kaupungintalo, remonttimies, apteekki, naapurit. Elämä rannikolla avautuu, kun osaat puhua sen kieltä.',
+        body: 'Kaupungintalo, remonttimies, apteekki, naapurit. Elämä Espanjassa avautuu, kun osaat puhua sen kieltä.',
       },
     ],
   },
@@ -63,7 +63,7 @@ export const fi: SpanishPageContent = {
   news: {
     eyebrow: 'Joka aamu',
     title: 'Kaupunkisi uutiset omalla tasollasi.',
-    body: 'Joka aamu Polyngual muuttaa rannikon tapahtumat lyhyeksi espanjaksi, jota pystyt lukemaan, ja merkitsee omat sanasi. Luet omasta kadustasi, et vieraista ihmisistä oppikirjassa.',
+    body: 'Joka aamu Polyngual muuttaa asuinpaikkasi tapahtumat lyhyeksi espanjaksi, jota pystyt lukemaan, ja merkitsee omat sanasi. Luet omasta kadustasi, et vieraista ihmisistä oppikirjassa.',
     label: 'Esimerkki',
     today: 'Tänään',
     towns: 'Kaupungit',
@@ -76,7 +76,7 @@ export const fi: SpanishPageContent = {
     questions: '3 kysymystä',
     talk: 'Puhu siitä',
     points: [
-      { title: 'Uutta joka aamu', body: 'Esteponan, Marbellan, Fuengirolan, Torremolinosin, Málagan ja Nerjan kaupungeilta, omin sanoin kirjoitettuna ja linkillä alkuperäiseen.' },
+      { title: 'Uutta joka aamu', body: 'Barcelonan, Valencian, Sevillan, Málagan, Marbellan ja muiden kaupunkien kaupungintaloilta, omin sanoin kirjoitettuna ja linkillä alkuperäiseen. Puuttuuko oma paikkakuntasi? Kerro siitä rekisteröityessäsi.' },
       { title: 'Kirjoitettu sinun tasollesi', body: 'Lyhyitä lauseita Espanjan espanjaksi, kurssisi sanoilla.' },
       { title: 'Luettu ääneen', body: 'Ääni Espanjasta lukee jokaisen uutisen, ja jokainen sana syttyy, kun se sanotaan. Hidasta aina kun tarvitset.' },
       { title: 'Omat sanasi merkittyinä', body: 'Opettelemasi sanat keltaisella, kerrattavat vaaleanpunaisella. Napauta alleviivattua sanaa, niin näet sen omalla kielelläsi ja kuulet sen.' },
@@ -156,7 +156,7 @@ export const fi: SpanishPageContent = {
     title: 'Kysymyksiä',
     items: [
       { q: 'Olen täysi aloittelija. Sopiiko tämä minulle?', a: 'Sopii. Kurssi alkaa aivan ensimmäisistä sanoistasi. Jos osaat jo perusteet, lyhyt tasotesti sijoittaa sinut pidemmälle.' },
-      { q: 'Onko se Espanjan vai Latinalaisen Amerikan espanjaa?', a: 'Espanjan, andalusialaisella vivahteella: sitä espanjaa, jota kuulet joka päivä Aurinkorannikolla.' },
+      { q: 'Onko se Espanjan vai Latinalaisen Amerikan espanjaa?', a: 'Espanjan: vosotros, Espanjan arkisanasto ja espanjalaiset äänet. Lisäksi harjoitat korvaasi etelän andalusialaiseen aksenttiin.' },
       { q: 'Onko mukana oikea opettaja?', a: 'Ei, puhetuutori on tekoäly. Siksi se on käytettävissäsi aina, kun sinulle sopii, päivällä ja yöllä.' },
       { q: 'Miten ilmainen viikko toimii?', a: 'Saat kaiken käyttöösi 7 päiväksi ilman korttia. Valitse tilaus vain, jos haluat jatkaa.' },
       { q: 'Voinko perua?', a: 'Voit, milloin tahansa tilaussivultasi. Käyttöoikeus säilyy maksamasi jakson loppuun, ja voit perua 14 päivän kuluessa ensimmäisestä maksustasi ja saada koko summan takaisin.' },

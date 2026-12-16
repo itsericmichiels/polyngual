@@ -9,8 +9,8 @@ import { spanishDisplay, spanishText } from '@/lib/spanish-fonts';
 import { SpanishCta } from './SpanishCta';
 import '@/app/spanish.css';
 
-// Polyngual Spanish's landing page (polyngual.app/spanish and /spanish/<lang>), for Northern Europeans who live on
-// the Costa del Sol (Eric, 2026-11-15). A premium, minimal design (Eric, 2026-11-17, after Emil Kowalski's
+// Polyngual Spanish's landing page (polyngual.app/spanish and /spanish/<lang>), for Northern Europeans who live in
+// Spain: first the Costa del Sol (Eric, 2026-11-15), Spain-wide since 2026-12-16. A premium, minimal design (Eric, 2026-11-17, after Emil Kowalski's
 // design-engineering notes): paper and ink, hairlines instead of boxes, one dark object (the news card) and one dark
 // plan (Essential, the recommended one), the Spanish flag as the accent, one entrance for the hero and one per section, and a news
 // card that shows how the highlights work (spanish.css has the motion). Server-rendered; the only client code is the
@@ -74,7 +74,7 @@ const STORY = {
   body: 'El ayuntamiento dice que hay más sitio para aparcar. El mercadillo abre a las nueve y cierra a las dos.',
   tapped: 'ayuntamiento',
 };
-const TOWNS = ['Estepona', 'Marbella', 'Fuengirola', 'Torremolinos', 'Málaga', 'Nerja'];
+const TOWNS = ['Barcelona', 'Valencia', 'Sevilla', 'Málaga', 'Marbella', 'Fuengirola'];
 
 type Mark = 'learning' | 'review' | 'tapped';
 

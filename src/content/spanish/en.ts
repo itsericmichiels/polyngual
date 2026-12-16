@@ -4,15 +4,15 @@ export const en: SpanishPageContent = {
   lang: 'en',
   htmlLang: 'en',
   meta: {
-    title: 'Polyngual Spanish | Speak Spanish for your life on the Costa del Sol',
+    title: 'Polyngual Spanish | Speak Spanish for your life in Spain',
     description:
-      'Spanish from Spain for people who live on the Costa del Sol: a course built around the market, the doctor and the town hall, an AI voice tutor, and your town’s news every morning. 7 days free.',
+      'Spanish from Spain for people who live in Spain, from the Costa del Sol to Madrid, Barcelona, Sevilla and Valencia: a course built around the market, the doctor and the town hall, an AI voice tutor, and local news every morning. 7 days free.',
   },
   nav: { cta: 'Start free', languages: 'Language', news: 'News', tutor: 'Tutor', plans: 'Plans' },
   hero: {
-    eyebrow: 'Spanish from Spain, made for the Costa del Sol',
+    eyebrow: 'Spanish from Spain, for everyone who lives here',
     title: 'You live in Spain. Now live it in Spanish.',
-    sub: 'The news from your own town every morning, at your level. A tutor you can talk to any time, who remembers what you got wrong. And a course built around your life here.',
+    sub: 'Local news every morning, at your level. A tutor you can talk to any time, who remembers what you got wrong. And a course built around your life here.',
     cta: 'Start your free week',
     note: '7 days free. No card needed.',
   },
@@ -31,7 +31,7 @@ export const en: SpanishPageContent = {
       },
       {
         title: 'Everything is easier in Spanish',
-        body: 'The town hall, your builder, the pharmacy, the people next door. Life on the coast opens up when you can talk to it.',
+        body: 'The town hall, your builder, the pharmacy, the people next door. Life in Spain opens up when you can talk to it.',
       },
     ],
   },
@@ -61,7 +61,7 @@ export const en: SpanishPageContent = {
   news: {
     eyebrow: 'Every morning',
     title: 'The news from your town, at your level.',
-    body: 'Every morning Polyngual turns what is happening on the coast into short Spanish you can read, with your own words marked. You read about your own street, not about strangers in a textbook.',
+    body: 'Every morning Polyngual turns what is happening where you live into short Spanish you can read, with your own words marked. You read about your own street, not about strangers in a textbook.',
     label: 'Example',
     today: 'Today',
     towns: 'Towns',
@@ -74,7 +74,7 @@ export const en: SpanishPageContent = {
     questions: '3 questions',
     talk: 'Talk about it',
     points: [
-      { title: 'New every morning', body: 'From the town halls of Estepona, Marbella, Fuengirola, Torremolinos, Málaga and Nerja, in our own words, with a link to the original.' },
+      { title: 'New every morning', body: 'From the city and town halls of Barcelona, Valencia, Sevilla, Málaga, Marbella and more, in our own words, with a link to the original. Your town not there yet? Tell us when you sign up.' },
       { title: 'Written at your level', body: 'Short sentences in the Spanish of Spain, using the words from your course.' },
       { title: 'Read aloud', body: 'A voice from Spain reads every story, and each word lights up as it is spoken. Slow it down whenever you need to.' },
       { title: 'Your words, marked', body: 'The words you are learning in yellow, the ones to review in pink. Tap any underlined word to see it in your language and hear it.' },
@@ -154,7 +154,7 @@ export const en: SpanishPageContent = {
     title: 'Questions',
     items: [
       { q: 'I am a complete beginner. Is this for me?', a: 'Yes. The course starts from your very first words. If you already know the basics, a short check places you further along.' },
-      { q: 'Is it Spanish from Spain or from Latin America?', a: 'Spain, with an Andalusian touch: the Spanish you hear every day on the Costa del Sol.' },
+      { q: 'Is it Spanish from Spain or from Latin America?', a: 'Spain: vosotros, Spain’s own everyday words and voices from Spain. You also train your ear for the Andalusian accent you hear in the south.' },
       { q: 'Is there a real teacher?', a: 'No, the voice tutor is AI. That is why it is there whenever you are, day or night.' },
       { q: 'How does the free week work?', a: 'You get 7 days of everything, with no card. Choose a plan only if you want to keep going.' },
       { q: 'Can I cancel?', a: 'Yes, at any time from your plan page. You keep access until the end of the period you paid for, and you can withdraw within 14 days of your first payment for a full refund.' },
