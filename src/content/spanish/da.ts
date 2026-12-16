@@ -4,15 +4,15 @@ export const da: SpanishPageContent = {
   lang: 'da',
   htmlLang: 'da',
   meta: {
-    title: 'Polyngual Spansk | Tal spansk i dit liv på Costa del Sol',
+    title: 'Polyngual Spansk | Tal spansk i dit liv i Spanien',
     description:
-      'Spansk fra Spanien til dig, der bor på Costa del Sol: et kursus om markedet, lægen og rådhuset, en AI-stemmetutor og nyhederne fra din by hver morgen. 7 dage gratis.',
+      'Spansk fra Spanien til dig, der bor i Spanien, fra Costa del Sol til Madrid, Barcelona, Sevilla og Valencia: et kursus om markedet, lægen og rådhuset, en AI-stemmetutor og lokale nyheder hver morgen. 7 dage gratis.',
   },
   nav: { cta: 'Start gratis', languages: 'Sprog', news: 'Nyheder', tutor: 'Tutor', plans: 'Priser' },
   hero: {
-    eyebrow: 'Spansk fra Spanien, lavet til Costa del Sol',
+    eyebrow: 'Spansk fra Spanien, til alle, der bor her',
     title: 'Du bor i Spanien. Lev det nu på spansk.',
-    sub: 'Nyhederne fra din egen by hver morgen, på dit niveau. En tutor, du kan tale med når som helst, og som husker, hvad du tog fejl af. Og et kursus bygget op om dit liv her.',
+    sub: 'Lokale nyheder hver morgen, på dit niveau. En tutor, du kan tale med når som helst, og som husker, hvad du tog fejl af. Og et kursus bygget op om dit liv her.',
     cta: 'Start din gratis uge',
     note: '7 dage gratis. Intet kort.',
   },
@@ -31,7 +31,7 @@ export const da: SpanishPageContent = {
       },
       {
         title: 'Alt er lettere på spansk',
-        body: 'Rådhuset, din håndværker, apoteket, folkene ved siden af. Livet på kysten åbner sig, når du kan tale med det.',
+        body: 'Rådhuset, din håndværker, apoteket, folkene ved siden af. Livet i Spanien åbner sig, når du kan tale med det.',
       },
     ],
   },
@@ -49,7 +49,7 @@ export const da: SpanishPageContent = {
   news: {
     eyebrow: 'Hver morgen',
     title: 'Nyhederne fra din by, på dit niveau.',
-    body: 'Hver morgen gør Polyngual det, der sker på kysten, til kort spansk, du kan læse, med dine egne ord markeret. Du læser om din egen gade, ikke om fremmede i en lærebog.',
+    body: 'Hver morgen gør Polyngual det, der sker, hvor du bor, til kort spansk, du kan læse, med dine egne ord markeret. Du læser om din egen gade, ikke om fremmede i en lærebog.',
     label: 'Eksempel',
     today: 'I dag',
     towns: 'Byer',
@@ -62,7 +62,7 @@ export const da: SpanishPageContent = {
     questions: '3 spørgsmål',
     talk: 'Tal om det',
     points: [
-      { title: 'Nyt hver morgen', body: 'Fra rådhusene i Estepona, Marbella, Fuengirola, Torremolinos, Málaga og Nerja, med vores egne ord og et link til originalen.' },
+      { title: 'Nyt hver morgen', body: 'Fra rådhusene i Barcelona, Valencia, Sevilla, Málaga, Marbella og flere, med vores egne ord og et link til originalen. Mangler din by? Sig det, når du tilmelder dig.' },
       { title: 'Skrevet på dit niveau', body: 'Korte sætninger på spansk fra Spanien, med ordene fra dit kursus.' },
       { title: 'Læst højt', body: 'En stemme fra Spanien læser hver nyhed, og hvert ord lyser op, mens det bliver sagt. Sæt farten ned, når du har brug for det.' },
       { title: 'Dine ord, markeret', body: 'Ordene, du er ved at lære, i gult, dem, du skal gentage, i lyserødt. Tryk på et understreget ord for at se det på dit sprog og høre det.' },
@@ -142,7 +142,7 @@ export const da: SpanishPageContent = {
     title: 'Spørgsmål',
     items: [
       { q: 'Jeg er helt nybegynder. Er det noget for mig?', a: 'Ja. Kurset starter fra dine allerførste ord. Kan du allerede det grundlæggende, placerer en kort test dig længere fremme.' },
-      { q: 'Er det spansk fra Spanien eller fra Latinamerika?', a: 'Fra Spanien, med et andalusisk præg: det spansk, du hører hver dag på Costa del Sol.' },
+      { q: 'Er det spansk fra Spanien eller fra Latinamerika?', a: 'Fra Spanien: vosotros, Spaniens hverdagsord og stemmer fra Spanien. Derudover træner du øret til den andalusiske accent i syd.' },
       { q: 'Er der en rigtig lærer?', a: 'Nej, stemmetutoren er AI. Derfor er den der, når du er, dag og nat.' },
       { q: 'Hvordan virker den gratis uge?', a: 'Du får 7 dage med det hele, uden kort. Vælg kun et abonnement, hvis du vil fortsætte.' },
       { q: 'Kan jeg opsige?', a: 'Ja, når som helst på din abonnementsside. Du beholder adgangen til slutningen af den betalte periode, og du kan fortryde inden for 14 dage efter din første betaling og få det hele tilbage.' },

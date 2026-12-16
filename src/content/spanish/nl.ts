@@ -6,15 +6,15 @@ export const nl: SpanishPageContent = {
   // The app shows word meanings and hints in English until it has Dutch.
   meaningsLang: 'en',
   meta: {
-    title: 'Polyngual Spaans | Spreek Spaans in je leven aan de Costa del Sol',
+    title: 'Polyngual Spaans | Spreek Spaans in je leven in Spanje',
     description:
-      'Spaans uit Spanje voor wie aan de Costa del Sol woont: een cursus rond de markt, de dokter en het gemeentehuis, een AI-spraaktutor en elke ochtend het nieuws uit je eigen dorp. 7 dagen gratis.',
+      'Spaans uit Spanje voor wie in Spanje woont, van de Costa del Sol tot Madrid, Barcelona, Sevilla en Valencia: een cursus rond de markt, de dokter en het gemeentehuis, een AI-spraaktutor en elke ochtend lokaal nieuws. 7 dagen gratis.',
   },
   nav: { cta: 'Gratis beginnen', languages: 'Taal', news: 'Nieuws', tutor: 'Tutor', plans: 'Prijzen' },
   hero: {
-    eyebrow: 'Spaans uit Spanje, gemaakt voor de Costa del Sol',
+    eyebrow: 'Spaans uit Spanje, voor iedereen die hier woont',
     title: 'Je woont in Spanje. Leef het nu in het Spaans.',
-    sub: 'Elke ochtend het nieuws uit je eigen dorp, op jouw niveau. Een tutor met wie je altijd kunt praten en die onthoudt wat je fout deed. En een cursus rond je leven hier.',
+    sub: 'Elke ochtend lokaal nieuws, op jouw niveau. Een tutor met wie je altijd kunt praten en die onthoudt wat je fout deed. En een cursus rond je leven hier.',
     cta: 'Start je gratis week',
     note: '7 dagen gratis. Geen kaart nodig.',
   },
@@ -33,7 +33,7 @@ export const nl: SpanishPageContent = {
       },
       {
         title: 'In het Spaans gaat alles makkelijker',
-        body: 'Het gemeentehuis, je aannemer, de apotheek, de mensen naast je. Het leven aan de kust gaat open als je ermee kunt praten.',
+        body: 'Het gemeentehuis, je aannemer, de apotheek, de mensen naast je. Het leven in Spanje gaat open als je ermee kunt praten.',
       },
     ],
   },
@@ -51,7 +51,7 @@ export const nl: SpanishPageContent = {
   news: {
     eyebrow: 'Elke ochtend',
     title: 'Het nieuws uit je dorp, op jouw niveau.',
-    body: 'Elke ochtend maakt Polyngual van wat er aan de kust gebeurt kort Spaans dat je kunt lezen, met je eigen woorden gemarkeerd. Je leest over je eigen straat, niet over vreemden uit een lesboek.',
+    body: 'Elke ochtend maakt Polyngual van wat er bij jou in de buurt gebeurt kort Spaans dat je kunt lezen, met je eigen woorden gemarkeerd. Je leest over je eigen straat, niet over vreemden uit een lesboek.',
     label: 'Voorbeeld',
     today: 'Vandaag',
     towns: 'Plaatsen',
@@ -64,7 +64,7 @@ export const nl: SpanishPageContent = {
     questions: '3 vragen',
     talk: 'Praat erover',
     points: [
-      { title: 'Elke ochtend nieuw', body: 'Van de gemeentes Estepona, Marbella, Fuengirola, Torremolinos, Málaga en Nerja, in onze eigen woorden, met een link naar het origineel.' },
+      { title: 'Elke ochtend nieuw', body: 'Van de gemeentes Barcelona, Valencia, Sevilla, Málaga, Marbella en meer, in onze eigen woorden, met een link naar het origineel. Staat jouw woonplaats er nog niet bij? Laat het ons weten bij je aanmelding.' },
       { title: 'Geschreven op jouw niveau', body: 'Korte zinnen in het Spaans uit Spanje, met de woorden uit je cursus.' },
       { title: 'Voorgelezen', body: 'Een stem uit Spanje leest elk bericht voor, en elk woord licht op terwijl het wordt uitgesproken. Zet het langzamer wanneer je wilt.' },
       { title: 'Je woorden, gemarkeerd', body: 'De woorden die je aan het leren bent in geel, die om te herhalen in roze. Tik op een onderstreept woord om te zien wat het betekent en het te horen.' },
@@ -145,7 +145,7 @@ export const nl: SpanishPageContent = {
     title: 'Vragen',
     items: [
       { q: 'Ik ben een echte beginner. Is dit iets voor mij?', a: 'Ja. De cursus begint bij je allereerste woorden. Ken je de basis al, dan plaatst een korte test je verder.' },
-      { q: 'Is het Spaans uit Spanje of uit Latijns-Amerika?', a: 'Uit Spanje, met een Andalusisch tintje: het Spaans dat je elke dag aan de Costa del Sol hoort.' },
+      { q: 'Is het Spaans uit Spanje of uit Latijns-Amerika?', a: 'Uit Spanje: vosotros, de alledaagse woorden van Spanje en stemmen uit Spanje. Daarnaast train je je oor voor het Andalusische accent in het zuiden.' },
       { q: 'Is er een echte docent?', a: 'Nee, de spraaktutor is AI. Daardoor is hij er wanneer jij tijd hebt, dag en nacht.' },
       { q: 'Hoe werkt de gratis week?', a: 'Je krijgt 7 dagen alles, zonder kaart. Kies alleen een abonnement als je door wilt gaan.' },
       { q: 'Kan ik opzeggen?', a: 'Ja, altijd, op je abonnementspagina. Je houdt toegang tot het einde van de betaalde periode, en je kunt binnen 14 dagen na je eerste betaling herroepen en alles terugkrijgen.' },

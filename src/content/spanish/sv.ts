@@ -4,15 +4,15 @@ export const sv: SpanishPageContent = {
   lang: 'sv',
   htmlLang: 'sv',
   meta: {
-    title: 'Polyngual Spanska | Prata spanska i ditt liv på Costa del Sol',
+    title: 'Polyngual Spanska | Prata spanska i ditt liv i Spanien',
     description:
-      'Spanska från Spanien för dig som bor på Costa del Sol: en kurs kring marknaden, läkaren och kommunen, en AI-rösttutor och nyheterna från din ort varje morgon. 7 dagar gratis.',
+      'Spanska från Spanien för dig som bor i Spanien, från Costa del Sol till Madrid, Barcelona, Sevilla och Valencia: en kurs kring marknaden, läkaren och kommunen, en AI-rösttutor och lokala nyheter varje morgon. 7 dagar gratis.',
   },
   nav: { cta: 'Börja gratis', languages: 'Språk', news: 'Nyheter', tutor: 'Tutor', plans: 'Priser' },
   hero: {
-    eyebrow: 'Spanska från Spanien, gjord för Costa del Sol',
+    eyebrow: 'Spanska från Spanien, för alla som bor här',
     title: 'Du bor i Spanien. Lev det nu på spanska.',
-    sub: 'Nyheterna från din egen ort varje morgon, på din nivå. En tutor du kan prata med när som helst, som kommer ihåg vad du gjorde fel. Och en kurs byggd kring ditt liv här.',
+    sub: 'Lokala nyheter varje morgon, på din nivå. En tutor du kan prata med när som helst, som kommer ihåg vad du gjorde fel. Och en kurs byggd kring ditt liv här.',
     cta: 'Starta din gratisvecka',
     note: '7 dagar gratis. Inget kort behövs.',
   },
@@ -31,7 +31,7 @@ export const sv: SpanishPageContent = {
       },
       {
         title: 'Allt är lättare på spanska',
-        body: 'Kommunen, hantverkaren, apoteket, folket bredvid. Livet vid kusten öppnar sig när du kan prata med det.',
+        body: 'Kommunen, hantverkaren, apoteket, folket bredvid. Livet i Spanien öppnar sig när du kan prata med det.',
       },
     ],
   },
@@ -49,7 +49,7 @@ export const sv: SpanishPageContent = {
   news: {
     eyebrow: 'Varje morgon',
     title: 'Nyheterna från din ort, på din nivå.',
-    body: 'Varje morgon gör Polyngual om det som händer på kusten till kort spanska som du kan läsa, med dina egna ord markerade. Du läser om din egen gata, inte om främlingar i en lärobok.',
+    body: 'Varje morgon gör Polyngual om det som händer där du bor till kort spanska som du kan läsa, med dina egna ord markerade. Du läser om din egen gata, inte om främlingar i en lärobok.',
     label: 'Exempel',
     today: 'I dag',
     towns: 'Orter',
@@ -62,7 +62,7 @@ export const sv: SpanishPageContent = {
     questions: '3 frågor',
     talk: 'Prata om det',
     points: [
-      { title: 'Nytt varje morgon', body: 'Från kommunerna i Estepona, Marbella, Fuengirola, Torremolinos, Málaga och Nerja, med våra egna ord och en länk till originalet.' },
+      { title: 'Nytt varje morgon', body: 'Från kommunerna i Barcelona, Valencia, Sevilla, Málaga, Marbella med flera, med våra egna ord och en länk till originalet. Saknas din ort? Berätta när du registrerar dig.' },
       { title: 'Skrivet på din nivå', body: 'Korta meningar på spanska från Spanien, med orden från din kurs.' },
       { title: 'Uppläst', body: 'En röst från Spanien läser varje nyhet, och varje ord lyser upp när det sägs. Sakta ner när du behöver.' },
       { title: 'Dina ord, markerade', body: 'Orden du lär dig i gult, de du ska repetera i rosa. Tryck på ett understruket ord för att se det på ditt språk och höra det.' },
@@ -142,7 +142,7 @@ export const sv: SpanishPageContent = {
     title: 'Frågor',
     items: [
       { q: 'Jag är nybörjare. Passar det mig?', a: 'Ja. Kursen börjar från dina allra första ord. Kan du redan grunderna placerar ett kort test dig längre fram.' },
-      { q: 'Är det spanska från Spanien eller Latinamerika?', a: 'Från Spanien, med en andalusisk touch: den spanska du hör varje dag på Costa del Sol.' },
+      { q: 'Är det spanska från Spanien eller Latinamerika?', a: 'Från Spanien: vosotros, Spaniens vardagsord och röster från Spanien. Dessutom tränar du örat för den andalusiska accenten i söder.' },
       { q: 'Finns det en riktig lärare?', a: 'Nej, rösttutorn är AI. Därför finns den där när du har tid, dag som natt.' },
       { q: 'Hur fungerar gratisveckan?', a: 'Du får 7 dagar med allt, utan kort. Välj ett abonnemang bara om du vill fortsätta.' },
       { q: 'Kan jag säga upp?', a: 'Ja, när som helst på din abonnemangssida. Du behåller tillgången till slutet av perioden du betalat för, och du kan ångra dig inom 14 dagar efter din första betalning och få allt tillbaka.' },
